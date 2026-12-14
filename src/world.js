@@ -9,7 +9,7 @@ function buildSky(){
   clouds=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1,1),cloudM,CL.length*4);clouds.frustumCulled=false;scene.add(clouds);
   const sv=[];for(let i=0;i<600;i++){const u=Math.random()*Math.PI*2,v=Math.random()*.9+.08;sv.push(Math.cos(u)*Math.cos(v)*420,Math.sin(v)*420,Math.sin(u)*Math.cos(v)*420)}
   const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.Float32BufferAttribute(sv,3));stars=new THREE.Points(sg,starM);scene.add(stars)}
-function clearWorld(){WG.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.userData.disp){if(o.material.map)o.material.map.dispose();o.material.dispose()}});
+function clearWorld(){TREES=[];WG.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.userData.disp){if(o.material.map)o.material.map.dispose();o.material.dispose()}});
   while(WG.children.length)WG.remove(WG.children[0]);COL.length=0}
 /* helpers */
 function ground(fn,map){const gg=new THREE.PlaneGeometry(260,260,70,70);gg.rotateX(-Math.PI/2);const pos=gg.attributes.position,cols=[];
@@ -44,11 +44,20 @@ function buildings(W,WIN,BLD){for(const b of BLD){
 function trees(W,n,TC,ok,opt){opt=opt||{};const T=[];
   for(let k=0;k<900&&T.length<n;k++){const x=(Math.random()*2-1)*41,z=(Math.random()*2-1)*41;if(!ok(x,z))continue;if(T.some(p=>Math.hypot(p.x-x,p.z-z)<7.5))continue;if(COL.some(c=>Math.hypot(c.x-x,c.z-z)<c.r+2.5))continue;
     T.push({x,z,s:.85+Math.random()*.5,c:rnd(TC)})}
-  for(const t of T){const s=t.s;if(opt.pot)W.push(Ct(0xb5653a,t.x,.45,t.z,.85*s,.9,true),Cy(0x5a3a24,t.x,.92,t.z,.7*s,.06,false));
-    W.push(Ct(0x7a4e2d,t.x,1.25*s,t.z,.32*s,2.5*s,true));
-    for(const bl of [[0,3.2,0,1.75],[.85,2.7,.35,1.25],[-.75,2.8,-.4,1.3]]){tc.setHex(t.c).offsetHSL((Math.random()-.5)*.02,0,(Math.random()-.5)*.08);W.push(S(tc.getHex(),t.x+bl[0]*s,bl[1]*s,t.z+bl[2]*s,bl[3]*s,bl[3]*s,bl[3]*s,true,Math.random()*3,Math.random()*3,Math.random()*3,'ico'))}
-    if(opt.fruit)for(let i=0;i<6;i++){const a=i*1.1,y=2.6+(i%3)*.5;W.push(Ss(opt.fruit,t.x+Math.cos(a)*1.45*s,y*s,t.z+Math.sin(a)*1.45*s,.17,.17,.17))}
-    COL.push({x:t.x,z:t.z,r:(opt.pot?1:.85)*s,h:7})}}
+  for(const t of T){const s=t.s,L=[];if(opt.pot)L.push(Ct(0xb5653a,0,.45,0,.85*s,.9,true),Cy(0x5a3a24,0,.92,0,.7*s,.06,false));
+    L.push(Ct(0x7a4e2d,0,1.25*s,0,.32*s,2.5*s,true));
+    for(const bl of [[0,3.2,0,1.75],[.85,2.7,.35,1.25],[-.75,2.8,-.4,1.3]]){tc.setHex(t.c).offsetHSL((Math.random()-.5)*.02,0,(Math.random()-.5)*.08);L.push(S(tc.getHex(),bl[0]*s,bl[1]*s,bl[2]*s,bl[3]*s,bl[3]*s,bl[3]*s,true,Math.random()*3,Math.random()*3,Math.random()*3,'ico'))}
+    if(opt.fruit)for(let i=0;i<6;i++){const a=i*1.1,y=2.6+(i%3)*.5;L.push(Ss(opt.fruit,Math.cos(a)*1.45*s,y*s,Math.sin(a)*1.45*s,.17,.17,.17))}
+    const g=build(L,.08),m=new THREE.Mesh(g.f,TOON);m.castShadow=true;m.receiveShadow=true;if(g.l)m.add(new THREE.Mesh(g.l,OUT));m.position.set(t.x,0,t.z);WG.add(m);
+    const tr={m,x:t.x,z:t.z,c:t.c,fall:0,gone:0,dx:0,dz:1};TREES.push(tr);COL.push({x:t.x,z:t.z,r:(opt.pot?1:.85)*s,h:7,soft:1,tree:tr})}}
+let TREES=[];
+function toppleTree(c,fx,fz){const tr=c.tree;if(tr.fall)return;const k=COL.indexOf(c);if(k>=0)COL.splice(k,1);const l=Math.hypot(tr.x-fx,tr.z-fz)||1;tr.dx=(tr.x-fx)/l;tr.dz=(tr.z-fz)/l;tr.fall=.001;
+  puff(tr.x,2.5,tr.z,tr.c,14,6);crunch(160,.25);sfx('hit');if(shake<.35)shake=.35}
+const _tq=new THREE.Quaternion(),_ta=new THREE.Vector3();
+function treeUpdate(dt){for(let i=TREES.length-1;i>=0;i--){const tr=TREES[i];if(!tr.fall)continue;tr.fall+=dt;const k=Math.min(1,tr.fall/.75),a=k*k*Math.PI/2*.98;
+  _ta.set(tr.dz,0,-tr.dx).normalize();tr.m.quaternion.setFromAxisAngle(_ta,a);
+  if(k>=1&&!tr.landed){tr.landed=1;puff(tr.x+tr.dx*3,.5,tr.z+tr.dz*3,tr.c,18,7);puff(tr.x+tr.dx*3,.3,tr.z+tr.dz*3,0x8d6e63,8,4);crunch(120,.3);if(shake<.3)shake=.3;shadowDirty=true}
+  if(tr.fall>4.5){tr.m.position.y=-(tr.fall-4.5)*2.5;if(tr.fall>6){WG.remove(tr.m);tr.m.geometry.dispose();tr.m.children.forEach(c=>c.geometry.dispose());TREES.splice(i,1);shadowDirty=true}}}}
 function grassTufts(W,n,ok){let gi=0;for(let k=0;k<n*5&&gi<n;k++){const x=(Math.random()*2-1)*A,z=(Math.random()*2-1)*A;if(!ok(x,z))continue;const s=.7+Math.random()*.7;tc.setHSL(.26+Math.random()*.06,.6,.32+Math.random()*.15);W.push(S(tc.getHex(),x,.25*s,z,.09*s,.55*s,.09*s,false,(Math.random()-.5)*.4,Math.random()*3,(Math.random()-.5)*.4,'coneS'));gi++}}
 const FC=[0xff4d6d,0xffd23c,0xff8fd8,0xffffff,0x9b7bff,0xff8a3c];
 function hedge(W){for(const s of [-1,1])W.push(B(0x3f9442,0,.7,s*(A+1.7),A*2+4,1.4,1.3,true),B(0x3f9442,s*(A+1.7),.7,0,1.3,1.4,A*2+4,true));
@@ -57,21 +66,21 @@ function barrier(W){for(const s of [-1,1])for(let i=-A;i<A;i+=3){const c=((i/3)|
 function stoneWall(W){for(const s of [-1,1]){W.push(B(0xc2ab84,0,.6,s*(A+1.5),A*2+4,1.2,1.2),B(0xd9c7a2,0,1.25,s*(A+1.5),A*2+4.4,.18,1.5),B(0xc2ab84,s*(A+1.5),.6,0,1.2,1.2,A*2+4),B(0xd9c7a2,s*(A+1.5),1.25,0,1.5,.18,A*2+4.4))}}
 function picket(W){for(const s of [-1,1]){for(let i=-A;i<=A;i+=1.25){W.push(B(0xffffff,i,.6,s*(A+1.3),.32,1.2,.12),B(0xffffff,s*(A+1.3),.6,i,.12,1.2,.32))}
   for(const y of [.35,.9])W.push(B(0xf3efe6,0,y,s*(A+1.22),A*2+2.6,.14,.08,false),B(0xf3efe6,s*(A+1.22),y,0,.08,.14,A*2+2.6,false))}}
-function lampsAt(W,LP,c){c=c||0x2d3340;for(const p of LP){W.push(Cy(c,p[0],2.2,p[1],.12,4.4,true),Cy(c,p[0],.15,p[1],.26,.3,true));COL.push({x:p[0],z:p[1],r:.32,h:4.6})}
+function lampsAt(W,LP,c){c=c||0x2d3340;for(const p of LP){W.push(Cy(c,p[0],2.2,p[1],.12,4.4,true),Cy(c,p[0],.15,p[1],.26,.3,true));COL.push({x:p[0],z:p[1],r:.32,h:4.6,soft:1})}
   const head=new THREE.InstancedMesh(new THREE.SphereGeometry(.42,14,10),lampM,LP.length),pools=new THREE.InstancedMesh(new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2),poolM,LP.length),gp=[];
   LP.forEach((p,i)=>{_m.compose(_p.set(p[0],4.6,p[1]),_qi,_s.set(1,1,1));head.setMatrixAt(i,_m);_m.compose(_p.set(p[0],.13,p[1]),_qi,_s.set(10,1,10));pools.setMatrixAt(i,_m);gp.push(p[0],4.6,p[1])});
   head.frustumCulled=pools.frustumCulled=false;WG.add(head,pools);const gpg=new THREE.BufferGeometry();gpg.setAttribute('position',new THREE.Float32BufferAttribute(gp,3));WG.add(new THREE.Points(gpg,glowM))}
-function bench(W,x,z,r){xf(W,[B(0xc07a43,0,.6,0,2.6,.14,.75),B(0xc07a43,0,1.05,-.34,2.6,.55,.12),B(0x2d3340,-1.1,.3,0,.12,.6,.7),B(0x2d3340,1.1,.3,0,.12,.6,.7)],x,z,r);COL.push({x,z,r:1.25,h:1.1})}
+function bench(W,x,z,r){xf(W,[B(0xc07a43,0,.6,0,2.6,.14,.75),B(0xc07a43,0,1.05,-.34,2.6,.55,.12),B(0x2d3340,-1.1,.3,0,.12,.6,.7),B(0x2d3340,1.1,.3,0,.12,.6,.7)],x,z,r);COL.push({x,z,r:1.25,h:1.1,soft:1})}
 function car(W,x,z,r,c){xf(W,[B(c,0,.75,0,2.1,.8,4.2),B(c,0,1.45,-.2,1.9,.7,2.3),B(0x263a5a,0,1.45,-.2,1.94,.5,2.0,false),B(0x263a5a,0,1.45,-.2,1.7,.5,2.34,false),B(0xfff3b0,-.7,.8,2.11,.4,.22,.04,false),B(0xfff3b0,.7,.8,2.11,.4,.22,.04,false),B(0xd32f2f,-.75,.85,-2.11,.35,.2,.04,false),B(0xd32f2f,.75,.85,-2.11,.35,.2,.04,false),
-  Cy(0x1d1d1d,-1.02,.42,1.35,.42,.3,true,0,0,Math.PI/2),Cy(0x1d1d1d,1.02,.42,1.35,.42,.3,true,0,0,Math.PI/2),Cy(0x1d1d1d,-1.02,.42,-1.35,.42,.3,true,0,0,Math.PI/2),Cy(0x1d1d1d,1.02,.42,-1.35,.42,.3,true,0,0,Math.PI/2)],x,z,r);colBox(x,z,2.1,4.2,r,1.9)}
+  Cy(0x1d1d1d,-1.02,.42,1.35,.42,.3,true,0,0,Math.PI/2),Cy(0x1d1d1d,1.02,.42,1.35,.42,.3,true,0,0,Math.PI/2),Cy(0x1d1d1d,-1.02,.42,-1.35,.42,.3,true,0,0,Math.PI/2),Cy(0x1d1d1d,1.02,.42,-1.35,.42,.3,true,0,0,Math.PI/2)],x,z,r);const n0=COL.length;colBox(x,z,2.1,4.2,r,1.9);for(let i=n0;i<COL.length;i++)COL[i].soft=1}
 function stall(W,x,z,r,c,goods){const L=[B(0x9b6b3f,0,.9,0,2.8,.18,1.4),B(0x8a5a2b,0,.45,0,2.6,.9,1.2)];
   for(const a of [-1.3,1.3])for(const b of [-.62,.62])L.push(Cy(0x6d4c2f,a,1.35,b,.07,2.7,true));
   for(let i=0;i<4;i++)L.push(B(i%2?0xffffff:c,-1.05+i*.7,2.75,0,.7,.14,1.9,true,.18,0,0));
   if(goods==='simit')for(let i=0;i<5;i++)L.push(To(0xc68642,-1+i*.5,1.05,(i%2)*.3-.15,.2,true,Math.PI/2,0,0));
   else if(goods==='book')for(let i=0;i<6;i++)L.push(B(rnd(BOOKC),-1.1+i*.44,1.08,0,.36,.16,.5,true,0,i*.3,0));
   else for(let i=0;i<10;i++)L.push(S(goods,-1.05+(i%5)*.52,1.12+((i/5)|0)*.14,(i<5?-.25:.22),.2,.2,.2,true,0,0,0,'ico'));
-  L.push(B(0xc9a26b,1.9,.35,.2,.7,.7,.7),B(0xc9a26b,-1.9,.3,-.1,.6,.6,.6));xf(W,L,x,z,r);COL.push({x,z,r:1.7,h:2.9})}
-function gnome(W,x,z,c){W.push(S(0x3b7dd8,x,.35,z,.28,.35,.26),S(SKIN,x,.78,z,.2,.19,.2),S(0xffffff,x,.66,z+.14,.15,.14,.08),Co(c,x,1.15,z,.21,.55,true),Ss(0x1d1b2e,x-.07,.82,z+.18,.03,.03,.02),Ss(0x1d1b2e,x+.07,.82,z+.18,.03,.03,.02),Ss(0xff8f9a,x,.75,z+.2,.04,.04,.03));COL.push({x,z,r:.35,h:1.3})}
+  L.push(B(0xc9a26b,1.9,.35,.2,.7,.7,.7),B(0xc9a26b,-1.9,.3,-.1,.6,.6,.6));xf(W,L,x,z,r);COL.push({x,z,r:1.7,h:2.9,soft:1})}
+function gnome(W,x,z,c){W.push(S(0x3b7dd8,x,.35,z,.28,.35,.26),S(SKIN,x,.78,z,.2,.19,.2),S(0xffffff,x,.66,z+.14,.15,.14,.08),Co(c,x,1.15,z,.21,.55,true),Ss(0x1d1b2e,x-.07,.82,z+.18,.03,.03,.02),Ss(0x1d1b2e,x+.07,.82,z+.18,.03,.03,.02),Ss(0xff8f9a,x,.75,z+.2,.04,.04,.03));COL.push({x,z,r:.35,h:1.3,soft:1})}
 
 /* ===== maps ===== */
 function mapKampus(W,WIN){

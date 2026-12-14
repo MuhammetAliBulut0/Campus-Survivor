@@ -171,6 +171,13 @@ header p{margin:0;color:#a9b8a4;font-size:15px}
 .adm{display:grid;gap:10px;width:min(560px,90vw);text-align:left}.adm h4{margin:4px 0 0;font-size:13px;letter-spacing:.08em;color:var(--cube);text-transform:uppercase}.adm .row{justify-content:flex-start}.adm .chip.on{background:var(--lime);color:#14200c}
 #lookOv{background:none;backdrop-filter:none;place-items:end stretch;padding:0}.look{display:grid;gap:10px;padding:0 16px}.lrow{display:grid;grid-template-columns:90px 1fr;align-items:center;gap:8px}.lrow span{font-weight:800;font-size:14px;color:#cfdac8}.lsw{display:flex;flex-wrap:wrap;gap:8px}
 .pl{width:36px;height:36px;border-radius:50%;border:3px solid #1d1530;padding:0;box-shadow:0 0 0 2px #ffffff33}.pl.on{box-shadow:0 0 0 3px var(--cube)}.pl.lk{opacity:.75;background-image:linear-gradient(135deg,transparent 45%,#1d1530aa 46% 54%,transparent 55%)!important}.pals{display:flex;gap:6px;margin-top:2px}.pals .pl{width:28px;height:28px}.lsw .chip.on{background:var(--lime);color:#14200c}
+.srow.vrow{display:flex;align-items:center;gap:10px;max-width:440px}.srow.vrow>span{min-width:86px;text-align:left}.vrow input{flex:1;min-width:120px;accent-color:var(--lime);height:28px}.vrow b{min-width:44px;text-align:right;font-size:14px}
+#pauseB{flex:none}
+@media (max-width:760px),(max-height:620px){header,.foot{display:none!important}#game{height:100svh;height:100dvh;min-height:0;max-height:none;border-radius:0}body>.wrap,body>main,.shell{padding:0!important;margin:0!important;max-width:none!important}}
+@media (max-width:400px){#radar{width:62px;height:62px}.hud{left:8px;right:8px;gap:4px}#wave{font-size:15px}#wbar{width:70px}}
+@media (max-width:340px){#wave{font-size:13px}#radar{width:56px;height:56px}.hud .tl{font-size:13px}}
+@media (max-height:500px){#radar{width:58px;height:58px}#fire{width:78px;height:78px;bottom:14px;right:14px}#power{width:60px;height:60px;bottom:104px;right:22px}.autofire #power{width:76px;height:76px;bottom:14px}}
+.ov{place-items:start center}.ov>.card{margin-block:auto}
 .mdone{font-size:22px;color:var(--lime);font-weight:800;min-width:44px;text-align:center}
 #toast{position:absolute;left:50%;top:96px;transform:translate(-50%,-20px);z-index:7;background:#1d1530f0;border:3px solid var(--cube);border-radius:14px;padding:8px 16px;display:grid;justify-items:center;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;text-align:center}
 #toast.on{opacity:1;transform:translate(-50%,0)}#toast b{color:var(--cube);font-size:14px}#toast span{font-size:14px}
@@ -253,7 +260,9 @@ header p{margin:0;color:#a9b8a4;font-size:15px}
     <div class="srow"><span data-t="setFire"></span><div class="seg" id="sFire"></div><small data-t="fireDesc"></small></div>
     <div class="srow"><span data-t="setCam"></span><div class="seg" id="sCam"></div></div>
     <div class="srow"><span data-t="setSnd"></span><div class="seg" id="sSnd"></div></div>
-    <div class="srow"><span data-t="setMus"></span><div class="seg" id="sMus"></div></div>
+    <div class="srow vrow"><span data-t="volM"></span><input type="range" min="0" max="100" step="5" id="vol_m" aria-label="volM"><b id="volv_m">0%</b></div>
+    <div class="srow vrow"><span data-t="volMu"></span><input type="range" min="0" max="100" step="5" id="vol_mu" aria-label="volMu"><b id="volv_mu">0%</b></div>
+    <div class="srow vrow"><span data-t="volFx"></span><input type="range" min="0" max="100" step="5" id="vol_fx" aria-label="volFx"><b id="volv_fx">0%</b></div>
     <div class="row"><button class="big" id="setBack" type="button" data-t="back"></button><button class="chip" id="admB" type="button" data-t="admT"></button></div></div></div>
   <div class="ov" id="admOv"><div class="card"><h2 data-t="admT"></h2><p data-t="admP"></p><div class="adm" id="admL"></div><button class="big" id="admX" type="button" data-t="back"></button></div></div>
 </div>

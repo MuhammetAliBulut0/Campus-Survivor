@@ -1,0 +1,213 @@
+[
+ {
+  "id": "D1",
+  "kisi": "Ayşe",
+  "cihaz": "Bilgisayar 1920x1080",
+  "stil": "wasd_left",
+  "sag_tik_bakis": {
+   "kitap_once": 20,
+   "kitap_sonra": 20,
+   "kamera_dondu": true
+  },
+  "yurume_mesafe": 3.77,
+  "atis": {
+   "kitap_once": 20,
+   "kitap_sonra": 18,
+   "atti": true
+  },
+  "ulti": true,
+  "yerlesim": [],
+  "ses_ayari_kaydedildi": true,
+  "ayarlar_tasma": false,
+  "hatalar": []
+ },
+ {
+  "id": "D2",
+  "kisi": "Mert",
+  "cihaz": "Bilgisayar 1366x768",
+  "stil": "right_look",
+  "sag_tik_bakis": {
+   "kitap_once": 20,
+   "kitap_sonra": 20,
+   "kamera_dondu": true
+  },
+  "yurume_mesafe": 4.43,
+  "atis": {
+   "kitap_once": 20,
+   "kitap_sonra": 17,
+   "atti": true
+  },
+  "ulti": true,
+  "yerlesim": [],
+  "ses_ayari_kaydedildi": true,
+  "ayarlar_tasma": false,
+  "hatalar": []
+ },
+ {
+  "id": "D3",
+  "kisi": "Can",
+  "cihaz": "Bilgisayar 1280x720",
+  "stil": "auto_fire",
+  "sag_tik_bakis": {
+   "kitap_once": 20,
+   "kitap_sonra": 18,
+   "kamera_dondu": true
+  },
+  "yurume_mesafe": 4.43,
+  "atis": {
+   "kitap_once": 15,
+   "kitap_sonra": 14,
+   "atti": true
+  },
+  "ulti": true,
+  "yerlesim": [],
+  "ses_ayari_kaydedildi": true,
+  "ayarlar_tasma": false,
+  "hatalar": []
+ },
+ {
+  "id": "D4",
+  "kisi": "Zeynep",
+  "cihaz": "Bilgisayar 1440x900",
+  "stil": "fps_cam",
+  "sag_tik_bakis": {
+   "kitap_once": 20,
+   "kitap_sonra": 20,
+   "kamera_dondu": true
+  },
+  "yurume_mesafe": 5.09,
+  "atis": {
+   "kitap_once": 20,
+   "kitap_sonra": 17,
+   "atti": true
+  },
+  "ulti": true,
+  "yerlesim": [],
+  "ses_ayari_kaydedildi": true,
+  "ayarlar_tasma": false,
+  "hatalar": []
+ },
+ {
+  "id": "D5",
+  "kisi": "Emre",
+  "cihaz": "Bilgisayar 1024x768",
+  "stil": "keys_only",
+  "sag_tik_bakis": {
+   "kitap_once": 20,
+   "kitap_sonra": 20,
+   "kamera_dondu": true
+  },
+  "yurume_mesafe": 5.42,
+  "atis": {
+   "kitap_once": 20,
+   "kitap_sonra": 17,
+   "atti": true
+  },
+  "ulti": true,
+  "yerlesim": [],
+  "ses_ayari_kaydedildi": true,
+  "ayarlar_tasma": false,
+  "hatalar": []
+ },
+ {
+  "id": "P1",
+  "kisi": "Elif",
+  "cihaz": "iPhone SE",
+  "stil": "joy_fire",
+  "joystick_mesafe": 7.35,
+  "atis": {
+   "kitap_once": 20,
+   "kitap_sonra": 17,
+   "atti": true
+  },
+  "kaydirarak_bakis": {
+   "kamera_dondu": true,
+   "kitap_gitti": false
+  },
+  "ulti": true,
+  "yerlesim": [],
+  "ayarlar_kaydirilabilir": false,
+  "geri_dugmesi_ulasilabilir": true,
+  "hatalar": []
+ },
+ {
+  "id": "P2",
+  "kisi": "Burak",
+  "cihaz": "iPhone 13",
+  "stil": "joy_fire_look",
+  "joystick_mesafe": 6.04,
+  "atis": {
+   "kitap_once": 20,
+   "kitap_sonra": 18,
+   "atti": true
+  },
+  "kaydirarak_bakis": {
+   "kamera_dondu": true,
+   "kitap_gitti": false
+  },
+  "ulti": true,
+  "yerlesim": [],
+  "ayarlar_kaydirilabilir": false,
+  "geri_dugmesi_ulasilabilir": true,
+  "hatalar": []
+ },
+ {
+  "id": "P3",
+  "kisi": "Selin",
+  "cihaz": "Pixel 7",
+  "stil": "tap_spam",
+  "joystick_mesafe": 3.34,
+  "atis": {
+   "kitap_once": 20,
+   "kitap_sonra": 15,
+   "atti": true
+  },
+  "ulti": true,
+  "yerlesim": [],
+  "ayarlar_kaydirilabilir": true,
+  "geri_dugmesi_ulasilabilir": true,
+  "hatalar": []
+ },
+ {
+  "id": "P4",
+  "kisi": "Deniz",
+  "cihaz": "Galaxy S9+ (yatay)",
+  "stil": "landscape",
+  "joystick_mesafe": 4.05,
+  "atis": {
+   "kitap_once": 20,
+   "kitap_sonra": 18,
+   "atti": true
+  },
+  "kaydirarak_bakis": {
+   "kamera_dondu": true,
+   "kitap_gitti": false
+  },
+  "ulti": true,
+  "yerlesim": [],
+  "ayarlar_kaydirilabilir": false,
+  "geri_dugmesi_ulasilabilir": true,
+  "hatalar": []
+ },
+ {
+  "id": "P5",
+  "kisi": "Kerem",
+  "cihaz": "iPad Mini",
+  "stil": "joy_fire",
+  "joystick_mesafe": 3.32,
+  "atis": {
+   "kitap_once": 20,
+   "kitap_sonra": 18,
+   "atti": true
+  },
+  "kaydirarak_bakis": {
+   "kamera_dondu": true,
+   "kitap_gitti": false
+  },
+  "ulti": true,
+  "yerlesim": [],
+  "ayarlar_kaydirilabilir": true,
+  "geri_dugmesi_ulasilabilir": true,
+  "hatalar": []
+ }
+]

@@ -156,3 +156,5 @@ e5h:['SON · Ama bazı zombiler iyileşmeyi reddetti. Yeni modlar açıldı!','T
 Object.assign(TX,{setMus:['Müzik','Music','Musique']});
 Object.assign(TX,{musLow:['Düşük','Low','Bas'],musMid:['Orta','Medium','Moyen'],musHigh:['Yüksek','High','Fort'],
 hintEmptyT:['Çanta boş!','Bag empty!','Sac vide !'],hintEmpty:['Ateşi bir an bırak, çanta hızla dolsun. Kutuları kır, yerdeki kitapları topla.','Let go of fire for a moment and your bag refills fast. Smash boxes and grab books.','Relâche le tir un instant, le sac se remplit vite. Casse des caisses et ramasse les livres.']});
+Object.assign(TX,{volM:['Genel ses','Master volume','Volume général'],volMu:['Müzik','Music','Musique'],volFx:['Efektler','Effects','Effets'],
+hFireK:['Sol tık ya da J: fırlat','Left click or J: throw','Clic gauche ou J : lancer'],hLookK:['Sağ tık + sürükle ya da Q/E: kamerayı çevir · Boşluk: ulti','Right-drag or Q/E: turn camera · Space: ultimate','Clic droit + glisser ou A/E : tourner la caméra · Espace : ultime']});

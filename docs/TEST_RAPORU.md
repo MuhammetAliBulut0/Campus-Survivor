@@ -110,3 +110,38 @@ Dört müzik teması ayrıca kaydedilip ölçüldü. Hepsi duyulabilir seviyede 
 - Kötü oyuncu artık 1–2,5 dakika oynayabiliyor. Bu, oyunun "kafa dağıtmalık" hedefine daha yakın. Ama bu bot bilerek zombilerin üstüne yürüyor ve tuşu hiç bırakmıyor, gerçek bir acemi daha uzun dayanır.
 - **Hâlâ zor olan yer 5. bölüm (Ev).** Bisikletli çocuklar ve kâğıt yağmuru usta botu bile yoruyor, çantası %32–42 oranında boş kalıyor. Bir sonraki turda Ev bölümü ayrıca dengelenebilir.
 - 12 oyunda hiçbir kod hatası çıkmadı.
+
+---
+
+# 3. Tur — 5 bilgisayar + 5 telefon test oyuncusu (14 Aralık 2026)
+
+**Bu turdaki değişiklikler:**
+- **Bosslar:** Ağaçları deviriyorlar (ağaç devrilir, yere düşer, sonra kaybolur). Bank, lamba, tezgâh, araba ve cüce gibi eşyaların içinden geçip kutuları parçalıyorlar. Artık takılıp oyuncuyu beklemiyorlar. Çeşme, saat kulesi, evler gibi büyük yapılar hâlâ engel.
+- **Ses ayarları:** Ayarlar'da Genel ses, Müzik ve Efektler için ayrı kaydırıcılar var (0–100). Ses Açık/Kapalı düğmesi de duruyor.
+- **Bilgisayar kontrolü:** Sağ tık + sürükle (ya da Q/E) kamerayı kitap harcamadan çeviriyor. Sol tık kitap atıyor.
+
+Her test oyuncusu gerçek fare, klavye ve çoklu dokunma olaylarıyla oynadı: yürüme, kitap atma, kamerayı çevirme, ulti ve ayarlar.
+
+| Oyuncu | Cihaz | Oynama şekli | Sonuç |
+|---|---|---|---|
+| D1 Ayşe | Bilgisayar 1920×1080 | WASD + sol tık, girişi izledi | ✅ Her şey çalıştı |
+| D2 Mert | Bilgisayar 1366×768 | Sağ tıkla bakarak | ✅ Bakarken kitap gitmedi (20→20) |
+| D3 Can | Bilgisayar 1280×720 | Otomatik atış | ✅ |
+| D4 Zeynep | Bilgisayar 1440×900 | Birinci şahıs kamera | ✅ |
+| D5 Emre | Bilgisayar 1024×768 | Sadece klavye (WASD + J) | ✅ |
+| P1 Elif | iPhone SE (küçük ekran) | Joystick + ateş, girişi izledi | ⚠️ → ✅ düzeltildi |
+| P2 Burak | iPhone 13 | Joystick + ateş + kaydırarak bakış | ⚠️ → ✅ düzeltildi |
+| P3 Selin | Pixel 7 | Ateş düğmesine hızlı hızlı dokunma | ❌ → ✅ düzeltildi |
+| P4 Deniz | Galaxy S9+ yatay | Yatay ekranda oynama | ❌ → ✅ düzeltildi |
+| P5 Kerem | iPad Mini | Joystick + ateş | ✅ |
+
+**Bulunan ve düzeltilen hatalar:**
+1. **Telefonda ayarlarda Geri düğmesine ulaşılamıyordu.** Oyun alanı ekrandan uzun kalıyordu. Küçük ekranlarda üstteki başlık gizlendi, oyun tam ekrana oturdu. Uzun menüler artık kaydırılabiliyor.
+2. **Yatay telefonda üst bilgiler (can, dalga, radar, duraklat) ekran dışına taşıyordu.** Yatay ekranda oyun tam ekran oluyor, düğmeler küçülüyor.
+3. **Duraklat düğmesi küçük ekranlarda 12 piksele kadar eziliyordu.** Artık hep 44 piksel.
+4. **iPhone SE'de radar dalga yazısının üstüne biniyordu.** Çok dar ekranlarda radar ve yazılar küçülüyor.
+5. **Ateş düğmesine hızlıca dokununca kitap atılmıyordu.** 8 dokunuşta 0 kitap gidiyordu. Artık her dokunuş bir atış sayılıyor (8 dokunuşta 5 kitap; atış hızı sınırı kadar).
+
+**Denge kontrolü (botlar, 12 oyun):** Usta bot Kampüs'ü 3'te 2 kez ve Zor modda Çarşı'yı bitirdi. Bekçi Baba 35–63 saniye sürdü. Kötü oyuncu Orta'da 1–2 dakika, Kolay'da 2–2,5 dakika dayandı. Hiç kod hatası çıkmadı.
+
+**Not:** Bunlar otomatik testler. Gerçek parmak hissini, telefonun ısınmasını ve kare hızını ancak gerçek cihazda görebiliriz.

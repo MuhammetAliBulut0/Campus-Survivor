@@ -101,10 +101,12 @@ function zBehave(q,dt,ax,az,d,G){q.bt=(q.bt||0)-dt;const ty=q.type;let m=1,px=-a
   else if(ty==='dilenci'){if(q.aggro)m=1.15;else if(G!==P){m=.8;if(G.type==='jet'&&Math.hypot(G.x-q.x,G.z-q.z)<.9){const k=U.indexOf(G);if(k>=0){killPick(G);U.splice(k,1);q.loot=(q.loot||0)+1;showDmg(q.x,2.3,q.z,t('zSteal'),'hp')}}}}
   else if(ty==='boss')m=bossAI(q,dt,d);
   return [ax,az,m]}
-function bossAI(q,dt,d){const k=q.bk||1,hpf=q.hp/q.max,rage=hpf<.5?1.45:1;q.at=(q.at===undefined?2.5:q.at)-dt*rage;
+function bossSmash(q){for(let i=COL.length-1;i>=0;i--){const c=COL[i];if(!c.soft)continue;const d=Math.hypot(c.x-q.x,c.z-q.z);if(d<c.r+q.r*1.05){if(c.tree)toppleTree(c,q.x,q.z);else if(time-(c.hitT||-9)>.6){c.hitT=time;puff(c.x,1,c.z,0xbcaaa4,8,4);crunch(260,.12)}}}
+  for(const b of BR.slice())if(!b.dead&&b.pop>=1&&Math.hypot(b.x-q.x,b.z-q.z)<b.r+q.r)hitBreakable(b,99,b.x-q.x,b.z-q.z)}
+function bossAI(q,dt,d){bossSmash(q);const k=q.bk||1,hpf=q.hp/q.max,rage=hpf<.5?1.45:1;q.at=(q.at===undefined?2.5:q.at)-dt*rage;
   if(q.cast>0){q.cast-=dt;if(q.cast<=0)bossFire(q);return q.dash?0:0}
   if(q.dash>0){q.dash-=dt;q.x+=q.dx*24*dt;q.z+=q.dz*24*dt;if(Math.hypot(P.x-q.x,P.z-q.z)<1.6)hurt();
-    if(blocked(q.x+q.dx*1.6,q.z+q.dz*1.6,.8)||Math.abs(q.x)>A-1||Math.abs(q.z)>A-1){q.dash=0;q.stun=1.8;shake=.5;crunch(300,.4);showDmg(q.x,3.5,q.z,t('zDizzy'),'cr')}return 0}
+    if(COL.some(c=>!c.soft&&Math.hypot(c.x-q.x-q.dx*1.6,c.z-q.z-q.dz*1.6)<c.r+.8)||Math.abs(q.x)>A-1||Math.abs(q.z)>A-1){q.dash=0;q.stun=1.8;shake=.5;crunch(300,.4);showDmg(q.x,3.5,q.z,t('zDizzy'),'cr')}return 0}
   if(q.at<=0){const abil=bossPick(q,k,d);q.ab=abil;q.at=bossCd(k,abil);
     if(abil==='slam'){q.cast=1.1;q.tm=tele('c',q.x,q.z,k===5?6.5:5.2,1.1)}
     else if(abil==='charge'){const l=d||1;q.dx=(P.x-q.x)/l;q.dz=(P.z-q.z)/l;q.cast=.9;tele('l',q.x,q.z,2.4,.9,Math.atan2(q.dx,q.dz),22);sfx('boss')}

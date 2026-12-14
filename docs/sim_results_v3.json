@@ -1,0 +1,777 @@
+[
+ {
+  "bot": "pro",
+  "ch": 1,
+  "diff": "orta",
+  "waves": [
+   {
+    "w": 1,
+    "t": 24.7
+   },
+   {
+    "w": 2,
+    "t": 51.1
+   },
+   {
+    "w": 3,
+    "t": 78.7
+   },
+   {
+    "w": 4,
+    "t": 107.5
+   },
+   {
+    "w": 5,
+    "t": 164
+   },
+   {
+    "w": 6,
+    "t": 195.2
+   },
+   {
+    "w": 7,
+    "t": 227.6
+   },
+   {
+    "w": 8,
+    "t": 261.2
+   },
+   {
+    "w": 9,
+    "t": 296
+   }
+  ],
+  "hits": 3,
+  "emptyT": 68.6,
+  "firingT": 100.8,
+  "kills0": 0,
+  "ults": 0,
+  "lvls": [
+   "rate",
+   "bag",
+   "bag",
+   "multi",
+   "rate",
+   "multi",
+   "dmg",
+   "crit",
+   "multi",
+   "pierce",
+   "multi",
+   "bag"
+  ],
+  "boss": [
+   {
+    "w": 5,
+    "sec": 35.1
+   },
+   {
+    "w": 10,
+    "sec": 62.5
+   }
+  ],
+  "boxes": 0,
+  "picks": 0,
+  "result": "clear",
+  "t": 363.9,
+  "minHp": 1,
+  "stuckT": 1.1,
+  "wave": 10,
+  "kills": 240,
+  "score": 12651,
+  "lvl": 13,
+  "jet": 62,
+  "brk": 30,
+  "ult": "baskin",
+  "state": "clear",
+  "hearts": 3
+ },
+ {
+  "bot": "pro",
+  "ch": 1,
+  "diff": "orta",
+  "waves": [
+   {
+    "w": 1,
+    "t": 25
+   },
+   {
+    "w": 2,
+    "t": 51.4
+   },
+   {
+    "w": 3,
+    "t": 79
+   },
+   {
+    "w": 4,
+    "t": 107.8
+   },
+   {
+    "w": 5,
+    "t": 178
+   },
+   {
+    "w": 6,
+    "t": 209.2
+   },
+   {
+    "w": 7,
+    "t": 241.6
+   },
+   {
+    "w": 8,
+    "t": 275.2
+   },
+   {
+    "w": 9,
+    "t": 310
+   }
+  ],
+  "hits": 2,
+  "emptyT": 59.6,
+  "firingT": 83.8,
+  "kills0": 0,
+  "ults": 0,
+  "lvls": [
+   "rate",
+   "multi",
+   "multi",
+   "hp",
+   "multi",
+   "multi",
+   "dmg",
+   "dmg",
+   "rate",
+   "dmg",
+   "pierce"
+  ],
+  "boss": [
+   {
+    "w": 5,
+    "sec": 63.1
+   },
+   {
+    "w": 10,
+    "sec": 31.6
+   }
+  ],
+  "boxes": 0,
+  "picks": 0,
+  "result": "clear",
+  "t": 346.9,
+  "minHp": 2,
+  "stuckT": 1.9,
+  "wave": 10,
+  "kills": 234,
+  "score": 15545,
+  "lvl": 12,
+  "jet": 59,
+  "brk": 36,
+  "ult": "baskin",
+  "state": "clear",
+  "hearts": 3
+ },
+ {
+  "bot": "pro",
+  "ch": 1,
+  "diff": "orta",
+  "waves": [
+   {
+    "w": 1,
+    "t": 22.7
+   },
+   {
+    "w": 2,
+    "t": 49.1
+   },
+   {
+    "w": 3,
+    "t": 76.7
+   },
+   {
+    "w": 4,
+    "t": 105.5
+   }
+  ],
+  "hits": 3,
+  "emptyT": 0,
+  "firingT": 33.2,
+  "kills0": 0,
+  "ults": 0,
+  "lvls": [
+   "speed",
+   "bag",
+   "rate",
+   "bag",
+   "multi"
+  ],
+  "boss": [],
+  "boxes": 0,
+  "picks": 0,
+  "result": "dead",
+  "t": 114.7,
+  "minHp": 0,
+  "stuckT": 0,
+  "wave": 5,
+  "kills": 53,
+  "score": 1085,
+  "lvl": 6,
+  "jet": 7,
+  "brk": 5,
+  "ult": "baskin",
+  "state": "over",
+  "hearts": 3
+ },
+ {
+  "bot": "bad",
+  "ch": 1,
+  "diff": "orta",
+  "waves": [
+   {
+    "w": 1,
+    "t": 24.7
+   },
+   {
+    "w": 2,
+    "t": 51.1
+   },
+   {
+    "w": 3,
+    "t": 78.7
+   }
+  ],
+  "hits": 5,
+  "emptyT": 77.8,
+  "firingT": 28,
+  "kills0": 0,
+  "ults": 0,
+  "lvls": [
+   "hp",
+   "dmg",
+   "range"
+  ],
+  "boss": [],
+  "boxes": 0,
+  "picks": 0,
+  "result": "dead",
+  "t": 105.7,
+  "minHp": 0,
+  "stuckT": 0,
+  "wave": 4,
+  "kills": 45,
+  "score": 796,
+  "lvl": 4,
+  "jet": 7,
+  "brk": 10,
+  "ult": "baskin",
+  "state": "over",
+  "hearts": 3
+ },
+ {
+  "bot": "bad",
+  "ch": 1,
+  "diff": "orta",
+  "waves": [
+   {
+    "w": 1,
+    "t": 24.7
+   },
+   {
+    "w": 2,
+    "t": 51.1
+   }
+  ],
+  "hits": 3,
+  "emptyT": 47.3,
+  "firingT": 24.3,
+  "kills0": 0,
+  "ults": 0,
+  "lvls": [
+   "multi",
+   "crit"
+  ],
+  "boss": [],
+  "boxes": 0,
+  "picks": 0,
+  "result": "dead",
+  "t": 71.6,
+  "minHp": 0,
+  "stuckT": 0,
+  "wave": 3,
+  "kills": 20,
+  "score": 361,
+  "lvl": 3,
+  "jet": 8,
+  "brk": 9,
+  "ult": "baskin",
+  "state": "over",
+  "hearts": 3
+ },
+ {
+  "bot": "bad",
+  "ch": 1,
+  "diff": "orta",
+  "waves": [
+   {
+    "w": 1,
+    "t": 24.8
+   },
+   {
+    "w": 2,
+    "t": 51.2
+   },
+   {
+    "w": 3,
+    "t": 78.8
+   },
+   {
+    "w": 4,
+    "t": 107.6
+   }
+  ],
+  "hits": 7,
+  "emptyT": 79.9,
+  "firingT": 50.6,
+  "kills0": 0,
+  "ults": 0,
+  "lvls": [
+   "crit",
+   "hp",
+   "mag",
+   "bag"
+  ],
+  "boss": [],
+  "boxes": 0,
+  "picks": 0,
+  "result": "dead",
+  "t": 130.6,
+  "minHp": 0,
+  "stuckT": 0,
+  "wave": 5,
+  "kills": 54,
+  "score": 1252,
+  "lvl": 5,
+  "jet": 8,
+  "brk": 14,
+  "ult": "baskin",
+  "state": "over",
+  "hearts": 3
+ },
+ {
+  "bot": "pro",
+  "ch": 5,
+  "diff": "orta",
+  "waves": [
+   {
+    "w": 1,
+    "t": 24.7
+   },
+   {
+    "w": 2,
+    "t": 51.1
+   },
+   {
+    "w": 3,
+    "t": 78.7
+   },
+   {
+    "w": 4,
+    "t": 107.5
+   },
+   {
+    "w": 5,
+    "t": 172.3
+   },
+   {
+    "w": 6,
+    "t": 203.5
+   },
+   {
+    "w": 7,
+    "t": 235.9
+   },
+   {
+    "w": 8,
+    "t": 269.5
+   },
+   {
+    "w": 9,
+    "t": 304.3
+   }
+  ],
+  "hits": 9,
+  "emptyT": 130.4,
+  "firingT": 106,
+  "kills0": 0,
+  "ults": 0,
+  "lvls": [
+   "bag",
+   "rate",
+   "bag",
+   "rate",
+   "multi",
+   "multi",
+   "speed",
+   "pierce",
+   "bag",
+   "pierce",
+   "multi",
+   "multi"
+  ],
+  "boss": [
+   {
+    "w": 5,
+    "sec": 57.9
+   }
+  ],
+  "boxes": 0,
+  "picks": 0,
+  "result": "dead",
+  "t": 391.5,
+  "minHp": 0,
+  "stuckT": 0.8,
+  "wave": 10,
+  "kills": 338,
+  "score": 18560,
+  "lvl": 13,
+  "jet": 56,
+  "brk": 37,
+  "ult": "baskin",
+  "state": "over",
+  "hearts": 3
+ },
+ {
+  "bot": "pro",
+  "ch": 5,
+  "diff": "orta",
+  "waves": [
+   {
+    "w": 1,
+    "t": 24.9
+   },
+   {
+    "w": 2,
+    "t": 51.3
+   },
+   {
+    "w": 3,
+    "t": 78.9
+   },
+   {
+    "w": 4,
+    "t": 107.7
+   },
+   {
+    "w": 5,
+    "t": 167.7
+   },
+   {
+    "w": 6,
+    "t": 198.9
+   },
+   {
+    "w": 7,
+    "t": 231.3
+   },
+   {
+    "w": 8,
+    "t": 264.9
+   },
+   {
+    "w": 9,
+    "t": 299.7
+   }
+  ],
+  "hits": 2,
+  "emptyT": 15,
+  "firingT": 105,
+  "kills0": 0,
+  "ults": 0,
+  "lvls": [
+   "dmg",
+   "rate",
+   "pierce",
+   "multi",
+   "multi",
+   "rate",
+   "multi",
+   "multi",
+   "dmg",
+   "rate",
+   "bag",
+   "bag",
+   "dmg"
+  ],
+  "boss": [
+   {
+    "w": 5,
+    "sec": 32.7
+   },
+   {
+    "w": 10,
+    "sec": 49.1
+   }
+  ],
+  "boxes": 0,
+  "picks": 0,
+  "result": "clear",
+  "t": 354.2,
+  "minHp": 2,
+  "stuckT": 0.4,
+  "wave": 10,
+  "kills": 320,
+  "score": 18032,
+  "lvl": 14,
+  "jet": 110,
+  "brk": 37,
+  "ult": "baskin",
+  "state": "clear",
+  "hearts": 3
+ },
+ {
+  "bot": "bad",
+  "ch": 1,
+  "diff": "kolay",
+  "waves": [
+   {
+    "w": 1,
+    "t": 25.1
+   },
+   {
+    "w": 2,
+    "t": 51.5
+   },
+   {
+    "w": 3,
+    "t": 79.1
+   },
+   {
+    "w": 4,
+    "t": 107.9
+   }
+  ],
+  "hits": 8,
+  "emptyT": 107.5,
+  "firingT": 51,
+  "kills0": 0,
+  "ults": 0,
+  "lvls": [
+   "rate",
+   "multi",
+   "dmg",
+   "pierce"
+  ],
+  "boss": [],
+  "boxes": 0,
+  "picks": 0,
+  "result": "dead",
+  "t": 158.6,
+  "minHp": 0,
+  "stuckT": 0.9,
+  "wave": 5,
+  "kills": 56,
+  "score": 1180,
+  "lvl": 5,
+  "jet": 15,
+  "brk": 18,
+  "ult": "baskin",
+  "state": "over",
+  "hearts": 4
+ },
+ {
+  "bot": "bad",
+  "ch": 1,
+  "diff": "kolay",
+  "waves": [
+   {
+    "w": 1,
+    "t": 24.8
+   },
+   {
+    "w": 2,
+    "t": 51.2
+   },
+   {
+    "w": 3,
+    "t": 78.8
+   },
+   {
+    "w": 4,
+    "t": 107.6
+   }
+  ],
+  "hits": 6,
+  "emptyT": 56,
+  "firingT": 58.8,
+  "kills0": 0,
+  "ults": 0,
+  "lvls": [
+   "range",
+   "dmg",
+   "ult"
+  ],
+  "boss": [],
+  "boxes": 0,
+  "picks": 0,
+  "result": "dead",
+  "t": 114.9,
+  "minHp": 0,
+  "stuckT": 0,
+  "wave": 5,
+  "kills": 35,
+  "score": 800,
+  "lvl": 4,
+  "jet": 20,
+  "brk": 19,
+  "ult": "baskin",
+  "state": "over",
+  "hearts": 4
+ },
+ {
+  "bot": "pro",
+  "ch": 3,
+  "diff": "zor",
+  "waves": [
+   {
+    "w": 1,
+    "t": 24.6
+   },
+   {
+    "w": 2,
+    "t": 51
+   },
+   {
+    "w": 3,
+    "t": 78.6
+   },
+   {
+    "w": 4,
+    "t": 107.4
+   },
+   {
+    "w": 5,
+    "t": 155
+   },
+   {
+    "w": 6,
+    "t": 186.2
+   },
+   {
+    "w": 7,
+    "t": 218.6
+   },
+   {
+    "w": 8,
+    "t": 252.2
+   },
+   {
+    "w": 9,
+    "t": 287
+   }
+  ],
+  "hits": 3,
+  "emptyT": 105.1,
+  "firingT": 105.4,
+  "kills0": 0,
+  "ults": 0,
+  "lvls": [
+   "pierce",
+   "multi",
+   "multi",
+   "bag",
+   "dmg",
+   "bag",
+   "multi",
+   "rate",
+   "rate",
+   "multi",
+   "bag",
+   "rate",
+   "rate"
+  ],
+  "boss": [
+   {
+    "w": 5,
+    "sec": 14.6
+   },
+   {
+    "w": 10,
+    "sec": 40.1
+   }
+  ],
+  "boxes": 0,
+  "picks": 0,
+  "result": "clear",
+  "t": 332.6,
+  "minHp": 2,
+  "stuckT": 0.5,
+  "wave": 10,
+  "kills": 330,
+  "score": 18196,
+  "lvl": 14,
+  "jet": 88,
+  "brk": 34,
+  "ult": "baskin",
+  "state": "clear",
+  "hearts": 3
+ },
+ {
+  "bot": "pro",
+  "ch": 1,
+  "diff": "ekstra",
+  "waves": [
+   {
+    "w": 1,
+    "t": 25
+   },
+   {
+    "w": 2,
+    "t": 51.4
+   },
+   {
+    "w": 3,
+    "t": 79
+   },
+   {
+    "w": 4,
+    "t": 107.8
+   }
+  ],
+  "hits": 1,
+  "emptyT": 1.4,
+  "firingT": 47.3,
+  "kills0": 0,
+  "ults": 0,
+  "lvls": [
+   "multi",
+   "multi",
+   "dmg",
+   "rate",
+   "bag",
+   "multi",
+   "rate"
+  ],
+  "boss": [
+   {
+    "w": 5,
+    "sec": 35.4
+   }
+  ],
+  "boxes": 0,
+  "picks": 0,
+  "result": "dead",
+  "t": 147.1,
+  "minHp": 0,
+  "stuckT": 0.5,
+  "wave": 5,
+  "kills": 101,
+  "score": 4534,
+  "lvl": 8,
+  "jet": 22,
+  "brk": 26,
+  "ult": "baskin",
+  "state": "over",
+  "hearts": 1
+ }
+]
