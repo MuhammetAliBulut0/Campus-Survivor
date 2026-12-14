@@ -21,7 +21,9 @@ function musWant(){if(state==='cut'||state==='loading')return CUT&&CUT.id==='e5'
   if(['menu','shop','look','name','diff','mset','chs','mis'].includes(state))return 'menu';
   if(bossRef||bossPending>=0)return 'boss';return phase>1.3?'night':'day'}
 function musTick(){if(!ac)return;if(!musG){musG=ac.createGain();musG.gain.value=0;musG.connect(ac.destination)}
-  const on=SV.snd&&SV.mus!==false&&!document.hidden,w=musWant(),now=ac.currentTime;
-  musG.gain.setTargetAtTime(on?(state==='pause'||state==='over'?.25:.6):0,now,.3);if(!on)return;
+  const lv=[0,.13,.24,.4][musLevel()],on=SV.snd&&lv>0&&!document.hidden,w=musWant(),now=ac.currentTime;
+  musG.gain.setTargetAtTime(on?lv*(state==='pause'||state==='over'?.45:1):0,now,.3);if(!on)return;
   if(w!==musCur){musCur=w;musStep=0;musNext=Math.max(musNext,now+.06)}if(musNext<now-.5)musNext=now+.05;
   const sp=60/MUS[musCur].bpm/4;while(musNext<now+.2){musPlay(musCur,musStep,musNext);musNext+=sp;musStep++}}
+
+function musLevel(){const m=SV.mus;return m===true||m===undefined?2:m===false?0:Math.max(0,Math.min(3,m|0))}

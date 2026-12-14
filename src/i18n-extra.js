@@ -154,3 +154,5 @@ e5g:['Bu gece hepimizi sen kurtardın. Karpuzlar benden!','You saved us all toni
 e5h:['SON · Ama bazı zombiler iyileşmeyi reddetti. Yeni modlar açıldı!','THE END · But some zombies refused to get better. New modes unlocked!','FIN · Mais certains zombies refusent de guérir. Nouveaux modes débloqués !']
 });
 Object.assign(TX,{setMus:['Müzik','Music','Musique']});
+Object.assign(TX,{musLow:['Düşük','Low','Bas'],musMid:['Orta','Medium','Moyen'],musHigh:['Yüksek','High','Fort'],
+hintEmptyT:['Çanta boş!','Bag empty!','Sac vide !'],hintEmpty:['Ateşi bir an bırak, çanta hızla dolsun. Kutuları kır, yerdeki kitapları topla.','Let go of fire for a moment and your bag refills fast. Smash boxes and grab books.','Relâche le tir un instant, le sac se remplit vite. Casse des caisses et ramasse les livres.']});

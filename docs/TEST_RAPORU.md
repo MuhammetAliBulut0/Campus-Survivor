@@ -65,3 +65,48 @@ Dört müzik teması ayrıca kaydedilip ölçüldü. Hepsi duyulabilir seviyede 
 2. **Yeni başlayanlara nefes:** İlk 2 dalga daha seyrek ve yavaş olsun. Darbe aldıktan sonraki dokunulmazlık süresi biraz uzasın. Kolay modda arada can çayı düşsün.
 3. **Boss süresi:** Kitap sorunu düzelince Bekçi Baba'yı tekrar ölç. Hâlâ 60 saniyeyi geçiyorsa canını biraz azalt.
 4. **Kuralı anlat:** HUD'da "Ateşi bırak, çanta dolsun" ipucu, kitap bitince bir kez gösterilsin.
+
+---
+
+# 2. Tur — Düzeltmelerden sonra (14 Aralık 2026)
+
+**Yapılan değişiklikler:**
+- **Ses dengesi:** Müzik eskisinin yaklaşık %40'ına indi. Ayarlar'a dört seviye eklendi: Kapalı, Düşük, Orta, Yüksek; varsayılan Orta. Ateş sesi yükseltildi, kükreme, boss, çan ve vuruş sesleri kısıldı.
+- **Kitap ekonomisi:**
+  - Ateş ederken de kitap doluyor: Kolay'da 0,6, Orta'da 0,9, Zor'da 1,1 saniyede 1 kitap. Ateşi bırakınca daha hızlı doluyor.
+  - Zombilerin kitap düşürme ihtimali %17'den %34'e çıktı.
+- **Yeni başlayanlara nefes:**
+  - İlk 2 dalgada %30 daha az zombi geliyor, zombiler %15 daha yavaş.
+  - Darbe sonrası dokunulmazlık 1,3 saniyeden 1,8 saniyeye çıktı (Kolay'da 2 saniye).
+  - Kolay modda zombilerden %5 ihtimalle can çayı düşüyor.
+- **İpucu:** Çanta ilk boşaldığında bir kez "Çanta boş! Ateşi bir an bırak, çanta hızla dolsun" uyarısı çıkıyor.
+
+## Usta oyuncu (Orta, Kampüs)
+
+| | 1. tur | 2. tur |
+|---|---|---|
+| Bölümü bitirme | 3'te 1 | **3'te 2** |
+| Çantanın boş kaldığı süre | %29–55 | **%11–22** |
+| Ateş edebildiği süre | %13–18 | **%26–33** |
+| Bekçi Baba (5. dalga) | 78–108 sn | **27–56 sn** |
+
+## Kötü oyuncu
+
+| | 1. tur | 2. tur |
+|---|---|---|
+| Orta: hayatta kalma | 33–57 sn (2.–3. dalga) | **60–121 sn (3.–5. dalga)** |
+| Kolay: hayatta kalma | 36–79 sn | **85–142 sn (4.–5. dalga)** |
+
+## Diğer
+
+| Bot | Zorluk | Bölüm | 1. tur | 2. tur |
+|---|---|---|---|---|
+| Usta | Zor | Çarşı | 4. dalga, 95 sn | **5. dalga, 157 sn** |
+| Usta | Ekstra | Kampüs | 3. dalga, 57 sn | **7. dalga, 263 sn** |
+| Usta | Orta | Ev | 1 bitirdi, 1 öldü (5. dalga) | 2 kez öldü (5. ve 10. dalga) |
+
+**Yorum:**
+- Kitap sorunu büyük ölçüde çözüldü. Bekçi Baba artık 1 dakikanın altında yeniliyor.
+- Kötü oyuncu artık 1–2,5 dakika oynayabiliyor. Bu, oyunun "kafa dağıtmalık" hedefine daha yakın. Ama bu bot bilerek zombilerin üstüne yürüyor ve tuşu hiç bırakmıyor, gerçek bir acemi daha uzun dayanır.
+- **Hâlâ zor olan yer 5. bölüm (Ev).** Bisikletli çocuklar ve kâğıt yağmuru usta botu bile yoruyor, çantası %32–42 oranında boş kalıyor. Bir sonraki turda Ev bölümü ayrıca dengelenebilir.
+- 12 oyunda hiçbir kod hatası çıkmadı.
