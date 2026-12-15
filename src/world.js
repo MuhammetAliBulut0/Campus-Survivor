@@ -46,7 +46,7 @@ function trees(W,n,TC,ok,opt){opt=opt||{};const T=[];
     T.push({x,z,s:.85+Math.random()*.5,c:rnd(TC)})}
   for(const t of T){const s=t.s,L=[];if(opt.pot)L.push(Ct(0xb5653a,0,.45,0,.85*s,.9,true),Cy(0x5a3a24,0,.92,0,.7*s,.06,false));
     L.push(Ct(0x7a4e2d,0,1.25*s,0,.32*s,2.5*s,true));
-    for(const bl of [[0,3.2,0,1.75],[.85,2.7,.35,1.25],[-.75,2.8,-.4,1.3]]){tc.setHex(t.c).offsetHSL((Math.random()-.5)*.02,0,(Math.random()-.5)*.08);L.push(S(tc.getHex(),bl[0]*s,bl[1]*s,bl[2]*s,bl[3]*s,bl[3]*s,bl[3]*s,true,Math.random()*3,Math.random()*3,Math.random()*3,'ico'))}
+    for(const bl of [[0,3.2,0,1.75],[.85,2.7,.35,1.25],[-.75,2.8,-.4,1.3]]){tc.setHex(t.c).offsetHSL((Math.random()-.5)*.02,0,(Math.random()-.5)*.08);L.push(S(tc.getHex(),bl[0]*s,bl[1]*s,bl[2]*s,bl[3]*s,bl[3]*s,bl[3]*s,true,Math.random()*3,Math.random()*3,Math.random()*3,'ico'));if(opt.snow)L.push(S(0xffffff,bl[0]*s,(bl[1]+bl[3]*.55)*s,bl[2]*s,bl[3]*.78*s,bl[3]*.36*s,bl[3]*.78*s,false))}
     if(opt.fruit)for(let i=0;i<6;i++){const a=i*1.1,y=2.6+(i%3)*.5;L.push(Ss(opt.fruit,Math.cos(a)*1.45*s,y*s,Math.sin(a)*1.45*s,.17,.17,.17))}
     const g=build(L,.08),m=new THREE.Mesh(g.f,TOON);m.castShadow=true;m.receiveShadow=true;if(g.l)m.add(new THREE.Mesh(g.l,OUT));m.position.set(t.x,0,t.z);WG.add(m);
     const tr={m,x:t.x,z:t.z,c:t.c,fall:0,gone:0,dx:0,dz:1};TREES.push(tr);COL.push({x:t.x,z:t.z,r:(opt.pot?1:.85)*s,h:7,soft:1,tree:tr})}}
@@ -171,8 +171,23 @@ function mapEv(W,WIN){
   lampsAt(W,[[-6,-30],[6,-30],[-6,32],[6,32],[-34,0],[34,0]],0x3e2723);
   trees(W,14,[0x3fae49,0x58c24a,0x2e9444],(x,z)=>Math.hypot(x,z)>9&&Math.abs(x)>4,{fruit:0xff5722});
   grassTufts(W,700,(x,z)=>Math.abs(x-Math.sin(z*.12)*1.2)>1.6&&Math.hypot(x,z)>5)}
-const MAPS=[null,mapKampus,mapMetro,mapCarsi,mapSokak,mapEv];
-function buildWorld(ch){ch=Math.max(1,Math.min(5,ch||1));if(!drops)buildSky();clearWorld();curMap=ch;const W=[],WIN=[];MAPS[ch](W,WIN);
+function mapKis(W,WIN){
+  ground((x,z,n)=>tc.setHSL(.58,.3,.9+n*.05));
+  W.push(B(0xdfe9f0,0,.025,0,6,.05,A*2+6,false),B(0xdfe9f0,0,.026,0,A*2+6,.05,6,false));
+  W.push(CyH(0xffffff,0,.1,0,9.6,.2,true),CyH(0xb3e5fc,0,.13,0,9,.16,false));for(let i=0;i<10;i++){const a=i/10*Math.PI*2;W.push(Cy(0xe53935,Math.cos(a)*9.3,.6,Math.sin(a)*9.3,.06,1,true))}
+  for(const x of [-4,4]){W.push(Cy(0x8d6e63,x,2.6,-16,.25,5.2,true));COL.push({x,z:-16,r:.4,h:6})}W.push(B(0xc62828,0,5.3,-16,8.6,.9,.3));sign('KIŞ FESTİVALİ','#c62828','#ffffff',7.6,0,5.3,-15.82,0);
+  const SP=[[-16,-6,Math.PI/2],[-16,8,Math.PI/2],[16,-6,-Math.PI/2],[16,8,-Math.PI/2],[-26,-26,.6],[26,-26,-.6],[-28,24,2.4],[28,24,-2.4]],G=['simit',0x6d4c41,0xffffff,0xff7043];
+  SP.forEach((p,i)=>stall(W,p[0],p[1],p[2],[0xc62828,0x1565c0,0x2e7d32,0xffb300][i%4],G[i%4]));
+  for(const p of [[-8,-24],[9,22],[-30,4],[31,-4],[-12,30],[14,-32]]){const x=p[0],z=p[1];W.push(S(0xffffff,x,.5,z,.6,.55,.6),S(0xffffff,x,1.25,z,.45,.42,.45),S(0xffffff,x,1.85,z,.32,.3,.32),Co(0xff7043,x,1.85,z+.4,.05,.25,false,Math.PI/2,0,0),Cy(0x212121,x,2.2,z,.22,.3,true),To(0x1565c0,x,1.55,z,.3,true,Math.PI/2,0,0));COL.push({x,z,r:.7,h:2.3,soft:1})}
+  for(const zz of [-30,30]){for(let x=-26;x<=26;x+=1.3){const y=7-Math.cos(x/26*Math.PI/2)*1.2;W.push(Ss(rnd([0xffd23c,0xff4d6d,0x5ee7ff,0x52d273]),x,y,zz,.13,.13,.13))}W.push(B(0x37474f,0,7.2,zz,52.5,.04,.04,false))}
+  for(const p of [[-26,-30],[26,-30],[-26,30],[26,30]]){W.push(Cy(0x5d4037,p[0],3.6,p[1],.12,7.2,true));COL.push({x:p[0],z:p[1],r:.3,h:7.2})}
+  for(const s of [-1,1])W.push(B(0xffffff,0,.7,s*(A+1.7),A*2+4,1.4,1.4,true),B(0xffffff,s*(A+1.7),.7,0,1.4,1.4,A*2+4,true));
+  const BL=[{x:-19,z:-62,w:26,h:13,d:12,c:0x2bb3a3,a:0xffd23c,r:0,t:'KÜTÜPHANE'},{x:16,z:-62,w:24,h:16,d:12,c:0xff7059,a:0x3c7dff,r:0,t:'MÜHENDİSLİK'},{x:-18,z:62,w:24,h:10,d:12,c:0xffc93c,a:0xe84a5f,r:Math.PI,t:'YEMEKHANE'},{x:18,z:62,w:22,h:14,d:12,c:0x9b7bd8,a:0xffd23c,r:Math.PI,t:'REKTÖRLÜK'},{x:62,z:0,w:32,h:11,d:12,c:0x3c8dff,a:0xff7a3c,r:-Math.PI/2,t:'SPOR SALONU'},{x:-62,z:0,w:32,h:15,d:12,c:0xff8fb1,a:0x2ec4b6,r:Math.PI/2,t:'YURT'}];
+  buildings(W,WIN,BL);for(const b of BL)xf(W,[B(0xffffff,0,b.h+.75,0,b.w+.9,.5,b.d+.9,false)],b.x,b.z,b.r);
+  const LP=[];for(const d of [15,27,39])for(const dir of [[1,0],[-1,0],[0,1],[0,-1]])LP.push([dir[0]*d+(dir[1]?4.6:0),dir[1]*d+(dir[0]?-4.6:0)]);lampsAt(W,LP);
+  trees(W,18,[0x2e7d32,0x1b5e20,0x388e3c],(x,z)=>!(Math.abs(x)<6.5||Math.abs(z)<6.5||Math.hypot(x,z)<14),{snow:1})}
+const MAPS=[null,mapKampus,mapMetro,mapCarsi,mapSokak,mapEv,mapKis];
+function buildWorld(ch){ch=Math.max(1,Math.min(6,ch||1));if(!drops)buildSky();clearWorld();curMap=ch;const W=[],WIN=[];MAPS[ch](W,WIN);
   if(WIN.length){const wi=new THREE.InstancedMesh(new THREE.BoxGeometry(1.45,1.65,.16),winM,WIN.length);WIN.forEach((w,i)=>{_m.compose(_p.set(w[0],w[1],w[2]),qE(0,w[3],0),_s.set(1,1,1));wi.setMatrixAt(i,_m)});wi.frustumCulled=false;WG.add(wi)}
   const st=build(W,.08);const sm=new THREE.Mesh(st.f,TOON);sm.castShadow=true;sm.receiveShadow=true;WG.add(sm);if(st.l)WG.add(new THREE.Mesh(st.l,OUT));
   drops.visible=ch===1;if(typeof shadowDirty!=='undefined')shadowDirty=true}

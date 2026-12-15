@@ -9,7 +9,7 @@
    "kitap_sonra": 20,
    "kamera_dondu": true
   },
-  "yurume_mesafe": 3.77,
+  "yurume_mesafe": 4.1,
   "atis": {
    "kitap_once": 20,
    "kitap_sonra": 18,
@@ -34,7 +34,7 @@
   "yurume_mesafe": 4.43,
   "atis": {
    "kitap_once": 20,
-   "kitap_sonra": 17,
+   "kitap_sonra": 18,
    "atti": true
   },
   "ulti": true,
@@ -50,13 +50,13 @@
   "stil": "auto_fire",
   "sag_tik_bakis": {
    "kitap_once": 20,
-   "kitap_sonra": 18,
+   "kitap_sonra": 20,
    "kamera_dondu": true
   },
-  "yurume_mesafe": 4.43,
+  "yurume_mesafe": 4.53,
   "atis": {
-   "kitap_once": 15,
-   "kitap_sonra": 14,
+   "kitap_once": 19,
+   "kitap_sonra": 17,
    "atti": true
   },
   "ulti": true,
@@ -75,10 +75,10 @@
    "kitap_sonra": 20,
    "kamera_dondu": true
   },
-  "yurume_mesafe": 5.09,
+  "yurume_mesafe": 3.44,
   "atis": {
    "kitap_once": 20,
-   "kitap_sonra": 17,
+   "kitap_sonra": 18,
    "atti": true
   },
   "ulti": true,
@@ -97,10 +97,10 @@
    "kitap_sonra": 20,
    "kamera_dondu": true
   },
-  "yurume_mesafe": 5.42,
+  "yurume_mesafe": 4.76,
   "atis": {
    "kitap_once": 20,
-   "kitap_sonra": 17,
+   "kitap_sonra": 18,
    "atti": true
   },
   "ulti": true,
@@ -114,10 +114,10 @@
   "kisi": "Elif",
   "cihaz": "iPhone SE",
   "stil": "joy_fire",
-  "joystick_mesafe": 7.35,
+  "joystick_mesafe": 7.4,
   "atis": {
    "kitap_once": 20,
-   "kitap_sonra": 17,
+   "kitap_sonra": 16,
    "atti": true
   },
   "kaydirarak_bakis": {
@@ -156,7 +156,7 @@
   "kisi": "Selin",
   "cihaz": "Pixel 7",
   "stil": "tap_spam",
-  "joystick_mesafe": 3.34,
+  "joystick_mesafe": 3.07,
   "atis": {
    "kitap_once": 20,
    "kitap_sonra": 15,
@@ -164,7 +164,7 @@
   },
   "ulti": true,
   "yerlesim": [],
-  "ayarlar_kaydirilabilir": true,
+  "ayarlar_kaydirilabilir": false,
   "geri_dugmesi_ulasilabilir": true,
   "hatalar": []
  },
@@ -173,10 +173,10 @@
   "kisi": "Deniz",
   "cihaz": "Galaxy S9+ (yatay)",
   "stil": "landscape",
-  "joystick_mesafe": 4.05,
+  "joystick_mesafe": 6.32,
   "atis": {
    "kitap_once": 20,
-   "kitap_sonra": 18,
+   "kitap_sonra": 19,
    "atti": true
   },
   "kaydirarak_bakis": {
@@ -194,7 +194,7 @@
   "kisi": "Kerem",
   "cihaz": "iPad Mini",
   "stil": "joy_fire",
-  "joystick_mesafe": 3.32,
+  "joystick_mesafe": 4.59,
   "atis": {
    "kitap_once": 20,
    "kitap_sonra": 18,

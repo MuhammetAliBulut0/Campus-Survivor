@@ -178,6 +178,8 @@ header p{margin:0;color:#a9b8a4;font-size:15px}
 @media (max-width:340px){#wave{font-size:13px}#radar{width:56px;height:56px}.hud .tl{font-size:13px}}
 @media (max-height:500px){#radar{width:58px;height:58px}#fire{width:78px;height:78px;bottom:14px;right:14px}#power{width:60px;height:60px;bottom:104px;right:22px}.autofire #power{width:76px;height:76px;bottom:14px}}
 .ov{place-items:start center}.ov>.card{margin-block:auto}
+.qcard{max-width:520px}.qq{font-size:22px;font-weight:800;color:#fff!important;margin:4px 0}.qopts{display:grid;gap:10px;width:min(440px,84vw)}.qa{width:100%}.qa.ok{background:var(--lime)!important;color:#14200c}.qa.no{background:#e84a5f!important;color:#fff}.qr{min-height:22px;font-weight:800;color:var(--cube)!important}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;width:100%}.bdg{background:#17241c;border:2px solid #ffffff1a;border-radius:14px;padding:8px;display:grid;justify-items:center;text-align:center;gap:2px;opacity:.55}.bdg.on{opacity:1;border-color:var(--cube)}.bdg i{font-style:normal;font-size:26px}.bdg strong{font-size:13px}.bdg small{font-size:11px;color:#a9b8a4}
 .mdone{font-size:22px;color:var(--lime);font-weight:800;min-width:44px;text-align:center}
 #toast{position:absolute;left:50%;top:96px;transform:translate(-50%,-20px);z-index:7;background:#1d1530f0;border:3px solid var(--cube);border-radius:14px;padding:8px 16px;display:grid;justify-items:center;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;text-align:center}
 #toast.on{opacity:1;transform:translate(-50%,0)}#toast b{color:var(--cube);font-size:14px}#toast span{font-size:14px}
@@ -237,6 +239,7 @@ header p{margin:0;color:#a9b8a4;font-size:15px}
     <p class="small" id="bestM"></p>
   </div></div>
   <div class="ov" id="ultOv"><div class="card"><h2 id="ultT">Ultini seç</h2><p id="ultP"></p><div class="ups" id="ults"></div><button class="chip" id="ultKeep" type="button" data-t="ultKeep"></button></div></div>
+  <div class="ov" id="quizOv"><div class="card qcard"><h2 data-t="quizT"></h2><p class="qq" id="qQ"></p><div class="qopts" id="qA"></div><p class="qr" id="qR"></p></div></div>
   <div class="ov" id="lookOv"><div class="sheet"><div class="sh"><h3 data-t="lookT"></h3><button class="chip" id="lookR" type="button" data-t="lookRand"></button><button class="chip" id="lookOk" type="button" data-t="ok"></button></div><div class="look" id="lookL"></div></div></div>
   <div class="ov" id="shopOv"><div class="sheet">
     <div class="sh"><h3 data-t="shop"></h3><button class="chip arr" id="cPrev" type="button" aria-label="Önceki">‹</button><button class="chip arr" id="cNext" type="button" aria-label="Sonraki">›</button><span class="chip"><i class="coin"></i><span id="shopBank"></span></span><button class="chip" id="shopX" type="button" data-t="close"></button></div>
@@ -260,6 +263,7 @@ header p{margin:0;color:#a9b8a4;font-size:15px}
     <div class="srow"><span data-t="setFire"></span><div class="seg" id="sFire"></div><small data-t="fireDesc"></small></div>
     <div class="srow"><span data-t="setCam"></span><div class="seg" id="sCam"></div></div>
     <div class="srow"><span data-t="setSnd"></span><div class="seg" id="sSnd"></div></div>
+    <div class="srow"><span data-t="setDog"></span><div class="seg" id="sDog"></div></div>
     <div class="srow vrow"><span data-t="volM"></span><input type="range" min="0" max="100" step="5" id="vol_m" aria-label="volM"><b id="volv_m">0%</b></div>
     <div class="srow vrow"><span data-t="volMu"></span><input type="range" min="0" max="100" step="5" id="vol_mu" aria-label="volMu"><b id="volv_mu">0%</b></div>
     <div class="srow vrow"><span data-t="volFx"></span><input type="range" min="0" max="100" step="5" id="vol_fx" aria-label="volFx"><b id="volv_fx">0%</b></div>

@@ -145,3 +145,36 @@ Her test oyuncusu gerçek fare, klavye ve çoklu dokunma olaylarıyla oynadı: y
 **Denge kontrolü (botlar, 12 oyun):** Usta bot Kampüs'ü 3'te 2 kez ve Zor modda Çarşı'yı bitirdi. Bekçi Baba 35–63 saniye sürdü. Kötü oyuncu Orta'da 1–2 dakika, Kolay'da 2–2,5 dakika dayandı. Hiç kod hatası çıkmadı.
 
 **Not:** Bunlar otomatik testler. Gerçek parmak hissini, telefonun ısınmasını ve kare hızını ancak gerçek cihazda görebiliriz.
+
+---
+
+# 4. Tur — Büyük içerik güncellemesi (15 Aralık 2026)
+
+**Eklenenler:**
+- **8 yeni kostüm, 24 yeni ulti:**
+  - Boss kostümleri ilgili bölüm bitince açılır: Bekçi Baba, Şoför, Pazarcı, Nazmiye Teyze, Fotokopi Makinesi.
+  - Jetonla alınanlar: Simitçi Martı, Yemekhane Ablası, Dinozor.
+- **Kış Festivali bölümü:** 1. bölümden sonra açılır. Karlı kampüs, kar yağışı, buz pisti ve festival tezgâhları var. Kitaplar kar topu oluyor. Kardan adam zombiler kar topu atıyor, patenli zombiler kayarak geliyor. Boss Dev Kardan Adam.
+- **Yeni modlar:**
+  - Günün Meydan Okuması: her gün değişen kural, 8 dalga.
+  - Efe'yi Koru: 8 dalga.
+  - Elektrik Kesintisi: karanlık harita, el feneri.
+  - Bilgi Yarışması: her dalga sonrası soru.
+- **Karabaş:** Yanında koşuyor, yerdeki jeton ve kitapları getiriyor, yakındaki zombileri ısırıyor. Ayarlardan kapatılabilir.
+- **12 rozet, günlük giriş ödülü** (seri büyüdükçe artan jeton).
+
+**Testler:**
+
+| Test | Sonuç |
+|---|---|
+| 24 yeni ultinin hepsi tek tek çalıştırıldı | ✅ Hata yok |
+| 8 kostüm dükkânda önizlendi | ✅ |
+| Kış Festivali: harita, kar, yeni zombiler, boss | ✅ |
+| Günün Meydan Okuması (usta bot) | ✅ 8 dalgayı bitirdi |
+| Efe'yi Koru (usta bot) | 6. dalgada Efe yenildi (zor ama mümkün) |
+| Elektrik Kesintisi (usta bot) | 10. dalgaya ulaştı |
+| Bilgi Yarışması | ✅ Soru çıkıyor, doğru cevap ultiyi dolduruyor |
+| 5 bilgisayar + 5 telefon test oyuncusu | ✅ 10/10, yerleşim sorunu yok |
+| Denge (12 bot oyunu) | Usta bot Kampüs'ü 3/3 bitirdi (Karabaş'ın yardımıyla), kötü oyuncu 1–2 dakika dayandı |
+
+Hiçbir testte kod hatası çıkmadı.

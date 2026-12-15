@@ -8,7 +8,9 @@ Tarayıcıda oynanan, 3D, chibi tarzı bir kampüs zombi hayatta kalma oyunu. Fi
 - 5 bölüm ve harita: Kampüs → Metrobüs Durağı → Çarşı → Evin Sokağı → Ev
 - Her bölgeye özel boss: Bekçi Baba, Şoför Zombi, Pazarcı Dev, Nazmiye Teyze, Fotokopi Makinesi
 - Farklı davranan zombiler: dilenci (jeton çalar), simitçi, terlik atan teyze, üç tekerli bisikletli çocuk…
-- 10 kostüm, her birine özel 3 ulti, renk paletleri ve karakter tasarımı
+- 18 kostüm (5 boss kostümü dahil), her birine özel 3 ulti, renk paletleri ve karakter tasarımı
+- Kış Festivali etkinlik bölümü, Günün Meydan Okuması, Efe'yi Koru, Elektrik Kesintisi ve Bilgi Yarışması modları
+- Yardımcı köpek Karabaş, 12 rozet ve günlük giriş ödülü
 - Defter temalı hikâye sahneleri ve "Eve giden yol" haritası
 - Görevler, Ekstra zor modu, Zaman Yarışı ve Boss Koşusu
 - Türkçe, İngilizce ve Fransızca
