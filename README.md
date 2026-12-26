@@ -47,3 +47,7 @@ Ana karakter, öğrenci zombisi, Karabaş ve Kampüs haritası yeniden yapıldı
 
 Yeni kaynak dosyaları: `src/sdf.js` (organik modelleme), `src/gfx.js` (render ve kalite), `src/kampus.js`, `src/hero.js`, `src/zombie-v2.js`, `src/dog.js`.
 Grafik yenilemesinden önceki sürüm `yedek-grafik-oncesi` dalında duruyor.
+
+## Hikâye: Silgi Serumu
+
+Salgın, kütüphanedeki fotokopi makinesinin patlayan tonerinden çıkıyor: mürekkep kime bulaştıysa zombi oluyor. Yemekhane Ablası açılışta kütüphanecinin masasındaki Silgi Serumu kutusunu (6 doz) verir. Her boss yenilince serum sıkılır; Bekçi Baba, Şoför Cemil Abi, Pazarcı Hüseyin Abi ve Nazmiye Teyze insan hâline döner ve sahnelerde öyle görünür. Finalde kalan iki doz fotokopi makinesinin toner haznesine boşaltılır, makine çöker ve şehirdeki bütün mürekkep silinir.

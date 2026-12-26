@@ -549,7 +549,7 @@ function applyEnv(p){const EV=curMap===1?ENVK:ENV,i=Math.min(1,Math.floor(p)),f=
 const INGAME=['play','level','pause','ult','set'];
 function animPlayer(){if(!rig||!P)return;const inPlay=INGAME.includes(state);
   const wv=state==='shop'||state==='look'||state==='menu'||state==='name'||state==='diff';
-  if(rig.v2){poseRigV2(rig,P.x,P.z,(state==='look'||state==='shop')?Math.atan2(camera.position.x-P.x,camera.position.z-P.z)-.35:P.face,P.walk,state==='play'?P.mag2:0,P.throwT,P.dead,{hp:P.hp,ultEv:P._ultEv,win:state==='clear',wave:wv&&(time%7)<1.8});P._ultEv=0}else poseRig(rig,P.x,P.z,P.face,P.walk,state==='play'?P.mag2:0,P.throwT,P.dead);
+  if(rig.v2){poseRigV2(rig,P.x,P.z,(state==='look'||state==='shop')?Math.atan2(camera.position.x-P.x,camera.position.z-P.z)-.35:P.face,P.walk,state==='play'?P.mag2:0,P.throwT,P.dead,{hp:P.hp,ultEv:P._ultEv,win:state==='clear',wave:wv&&(time%7)<1.8,spray:state==='cut'&&P._sprayT>0});P._ultEv=0}else poseRig(rig,P.x,P.z,P.face,P.walk,state==='play'?P.mag2:0,P.throwT,P.dead);
   if(!rig.v2&&wv)rig.hR.position.set(.62,1.05+Math.sin(time*9)*.09,.1);if(false&&state==='shop'||state==='look'||state==='menu'||state==='name'||state==='diff')rig.hR.position.set(.62,1.05+Math.sin(time*9)*.09,.1);
   rig.root.visible=!(cam==='fps'&&inPlay)&&!(state==='play'&&((P.inv>0&&P.dashT<=0&&Math.floor(P.inv*14)%2)||(P.invisT>0&&Math.floor(time*10)%3===0)));
   P.bmat.compose(_p.set(P.x,.12,P.z),_qi,_s.set(.62,1,.62))}

@@ -87,7 +87,7 @@ function heroBag(K){const P=[Rb(K.bag,0,-.22,-.1,.25,.24,.12,.095,{k:.03}),E(K.b
   Rb(0x3c7dff,-.1,.05,-.1,.035,.11,.085,.012,{rot:[0,0,.16],k:.006}),Rb(0xe84a5f,-.02,.07,-.11,.03,.12,.08,.012,{k:.006}),Rb(0xffbf3c,.07,.04,-.1,.036,.1,.085,.012,{rot:[0,0,-.22],k:.006}),
   E(0xfff6e0,-.02,.07,-.03,.022,.11,.01,{op:'paint'}),
   Tr(K.strap,0,.03,-.13,.055,.013,{rot:[Math.PI/2,0,0],k:.01})];return P}
-const HEROC={};
+const HEROC={};let SPRAYG=null;
 function heroGeo(id,pal){const cd=costumeDef(id),L=lookOf(),key=id+'|'+(pal||'')+'|'+lookKey();if(HEROC[key])return HEROC[key];
   const K=heroCols(cd,pal),st=L.style|0,T=.017;
   const hp=heroHead(K,st),G={key,K,style:st,headP:sdPrep(hp.map(p=>p)),
@@ -113,9 +113,11 @@ function makeRigV2(id,pal){const G=heroGeo(id,pal),M=CHAR,root=new THREE.Group()
   const eyeL=new THREE.Mesh(patchGeo(.235,.29,.5),eL),eyeR=new THREE.Mesh(patchGeo(.235,.29,.5),eR),mouth=new THREE.Mesh(patchGeo(.12,.07,.45),mo);
   onFace(eyeL,G.eyeL);onFace(eyeR,G.eyeR);onFace(mouth,G.mouth);head.add(eyeL,eyeR,mouth);
   const bm=new THREE.Mesh(G.brow.f,CHAR),bm2=new THREE.Mesh(G.brow.f,CHAR),browL=new THREE.Group(),browR=new THREE.Group();browL.add(bm);browR.add(bm2);onFace(browL,G.browL,.012);onFace(browR,G.browR,.012);head.add(browL,browR);
+  if(!SPRAYG)SPRAYG=sdPart([Cp(0xe9f7ff,0,0,0,0,.2,0,.05,.05,{k:.01}),Rb(0x2ec4b6,0,.08,0,.055,.05,.055,.02,{op:'paint'}),Cp(0xffffff,0,.2,0,0,.26,0,.025,.025,{k:.01}),Rb(0xe84a5f,0,.28,.02,.025,.02,.035,.01,{k:.005})],[-.08,-.05,-.08],[.08,.33,.1],.01,.008);
+  const spray=partMesh(SPRAYG,CHAR);spray.position.set(0,-.36,.08);spray.rotation.x=-1.4;spray.visible=false;armR.add(spray);
   const book=new THREE.Mesh(G.book.f,CHAR);if(G.book.l)book.add(new THREE.Mesh(G.book.l,OUT));book.position.set(0,-.36,.06);book.rotation.set(.3,0,1.2);armR.add(book);book.visible=false;
   scene.add(root);
-  const r={v2:1,root,body:hips,hips,torso,head,legL,legR,armL,armR,bag,bit,eyeL,eyeR,mouth,browL,browR,book,eL,eR,mo,bq:{L:browL.quaternion.clone(),R:browR.quaternion.clone()},bp:{L:browL.position.clone(),R:browR.position.clone()},
+  const r={v2:1,spray,root,body:hips,hips,torso,head,legL,legR,armL,armR,bag,bit,eyeL,eyeR,mouth,browL,browR,book,eL,eR,mo,bq:{L:browL.quaternion.clone(),R:browR.quaternion.clone()},bp:{L:browL.position.clone(),R:browR.position.clone()},
     hL:armL,hR:armR,fL:legL,fR:legR,
     st:{t:-1,f:0,px:0,pz:0,sp:0,ph:0,lean:0,roll:0,bag:{x:0,v:0},bagR:{x:0,v:0},hair:{x:0,v:0},hairZ:{x:0,v:0},blink:2,blT:0,hurt:0,ult:0,dd:0,hp:-1,lastVy:0,init:0,pw:0}};
   gfxCast(root);return r}
@@ -159,6 +161,7 @@ function poseRigV2(r,x,z,face,walk,mag,throwT,dead,opt){const S_=r.st;opt=opt||{
   if(hu>0){const k=Math.sin(hu*Math.PI);aL=aL*(1-k)-.9*k;aR=aR*(1-k)-.9*k;zL-=.5*k;zR+=.5*k}
   if(ulOn||win){const k=ulOn?Math.min(1,ul*4):1;aL=aL*(1-k)+2.9*k;zL=zL*(1-k)-.35*k;aR=aR*(1-k)+(win?3.0+Math.sin(time*14)*.15:2.9)*k;zR=zR*(1-k)+.35*k}
   if(wave&&!ulOn){aR=2.75+Math.sin(time*9)*.12;zR=.5+Math.sin(time*9)*.25}
+  if(r.spray){r.spray.visible=!!opt.spray;if(opt.spray){aR=-1.45+Math.sin(time*30)*.05;zR=.05}}
   r.armL.rotation.set(aL,0,zL);r.armR.rotation.set(aR,0,zR);
   // head: counter-lean, idle look-around
   const look=(1-rb)*(th<0?1:0)*Math.sin(time*.43)*Math.sin(time*.17)*.5;
