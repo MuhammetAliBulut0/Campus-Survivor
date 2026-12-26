@@ -178,3 +178,7 @@ Her test oyuncusu gerçek fare, klavye ve çoklu dokunma olaylarıyla oynadı: y
 | Denge (12 bot oyunu) | Usta bot Kampüs'ü 3/3 bitirdi (Karabaş'ın yardımıyla), kötü oyuncu 1–2 dakika dayandı |
 
 Hiçbir testte kod hatası çıkmadı.
+
+## 5. tur · Grafik yenileme FAZ 1
+
+Bu turun bütün sonuçları ve ölçümleri [GRAFIK_FAZ1.md](GRAFIK_FAZ1.md) dosyasında. Ham veriler: `sim_results_v5.json`, `device_results_v5.json`.

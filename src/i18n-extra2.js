@@ -56,4 +56,7 @@ bd_rich:['Jeton Zengini','Token Tycoon','Riche en jetons'],bdd_rich:['Toplam 100
 bd_closet:['Gardırop','Wardrobe','Garde-robe'],bdd_closet:['10 kostüme sahip ol','Own 10 costumes','Possède 10 costumes'],
 bd_wave15:['Dalga Sörfçüsü','Wave Surfer','Surfeur de vagues'],bdd_wave15:['Bir oyunda 15. dalgaya ulaş','Reach wave 15 in one run','Atteins la vague 15 en une partie'],
 loginT:['Günlük ödül · {0}. gün','Daily reward · day {0}','Récompense du jour · jour {0}'],loginR:['+{0} jeton! Yarın da gel, ödül büyüsün.','+{0} tokens! Come back tomorrow for more.','+{0} jetons ! Reviens demain pour plus.']
+,
+admFps:['FPS göstergesi','FPS meter','Compteur FPS'],setGq:['Grafik kalitesi','Graphics quality','Qualité graphique'],gq_low:['Düşük','Low','Basse'],gq_med:['Orta','Medium','Moyenne'],gq_high:['Yüksek','High','Haute'],gq_ultra:['Ultra','Ultra','Ultra'],
+gqDesc:['Telefonda Orta önerilir. Yüksek ve Ultra canlı gölge ve kenar yumuşatma açar. Çimen yoğunluğu bir sonraki bölümde değişir.','Medium is recommended on phones. High and Ultra add live shadows and anti-aliasing. Grass density changes from the next chapter.','Moyenne est conseillée sur téléphone. Haute et Ultra ajoutent ombres dynamiques et anticrénelage. La densité de l’herbe change au prochain chapitre.']
 });

@@ -92,6 +92,7 @@ class Pool{
   remove(it){const i=it[this.sk];if(i===undefined||i<0||this.items[i]!==it)return;const last=this.items.pop();if(last!==it){this.items[i]=last;last[this.sk]=i}it[this.sk]=-1}
   sync(list){const L=list||this.items,n=L.length,m=this.m,l=this.l,mk=this.mk;
     for(let i=0;i<n;i++){const mt=L[i][mk];m.setMatrixAt(i,mt);if(l)l.setMatrixAt(i,mt);if(this.color)m.setColorAt(i,this.color(L[i]))}
+    if(this.anim){const a=this.aA.array;for(let i=0;i<n;i++)this.anim(L[i],a,i);this.aA.needsUpdate=true}
     m.count=n;m.instanceMatrix.needsUpdate=true;if(l){l.count=n;l.instanceMatrix.needsUpdate=true}if(this.color&&m.instanceColor)m.instanceColor.needsUpdate=true}
 }
 

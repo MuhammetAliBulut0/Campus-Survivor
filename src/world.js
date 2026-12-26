@@ -9,7 +9,7 @@ function buildSky(){
   clouds=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1,1),cloudM,CL.length*4);clouds.frustumCulled=false;scene.add(clouds);
   const sv=[];for(let i=0;i<600;i++){const u=Math.random()*Math.PI*2,v=Math.random()*.9+.08;sv.push(Math.cos(u)*Math.cos(v)*420,Math.sin(v)*420,Math.sin(u)*Math.cos(v)*420)}
   const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.Float32BufferAttribute(sv,3));stars=new THREE.Points(sg,starM);scene.add(stars)}
-function clearWorld(){TREES=[];WG.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.userData.disp){if(o.material.map)o.material.map.dispose();o.material.dispose()}});
+function clearWorld(){TREES=[];GFXU.length=0;WG.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.userData.disp){if(o.material.map)o.material.map.dispose();o.material.dispose()}});
   while(WG.children.length)WG.remove(WG.children[0]);COL.length=0}
 /* helpers */
 function ground(fn,map){const gg=new THREE.PlaneGeometry(260,260,70,70);gg.rotateX(-Math.PI/2);const pos=gg.attributes.position,cols=[];
@@ -57,7 +57,7 @@ const _tq=new THREE.Quaternion(),_ta=new THREE.Vector3();
 function treeUpdate(dt){for(let i=TREES.length-1;i>=0;i--){const tr=TREES[i];if(!tr.fall)continue;tr.fall+=dt;const k=Math.min(1,tr.fall/.75),a=k*k*Math.PI/2*.98;
   _ta.set(tr.dz,0,-tr.dx).normalize();tr.m.quaternion.setFromAxisAngle(_ta,a);
   if(k>=1&&!tr.landed){tr.landed=1;puff(tr.x+tr.dx*3,.5,tr.z+tr.dz*3,tr.c,18,7);puff(tr.x+tr.dx*3,.3,tr.z+tr.dz*3,0x8d6e63,8,4);crunch(120,.3);if(shake<.3)shake=.3;shadowDirty=true}
-  if(tr.fall>4.5){tr.m.position.y=-(tr.fall-4.5)*2.5;if(tr.fall>6){WG.remove(tr.m);tr.m.geometry.dispose();tr.m.children.forEach(c=>c.geometry.dispose());TREES.splice(i,1);shadowDirty=true}}}}
+  if(tr.fall>4.5){tr.m.position.y=-(tr.fall-4.5)*2.5;if(tr.fall>6){WG.remove(tr.m);if(tr.m.geometry){tr.m.geometry.dispose();tr.m.children.forEach(c=>c.geometry&&c.geometry.dispose())}TREES.splice(i,1);shadowDirty=true}}}}
 function grassTufts(W,n,ok){let gi=0;for(let k=0;k<n*5&&gi<n;k++){const x=(Math.random()*2-1)*A,z=(Math.random()*2-1)*A;if(!ok(x,z))continue;const s=.7+Math.random()*.7;tc.setHSL(.26+Math.random()*.06,.6,.32+Math.random()*.15);W.push(S(tc.getHex(),x,.25*s,z,.09*s,.55*s,.09*s,false,(Math.random()-.5)*.4,Math.random()*3,(Math.random()-.5)*.4,'coneS'));gi++}}
 const FC=[0xff4d6d,0xffd23c,0xff8fd8,0xffffff,0x9b7bff,0xff8a3c];
 function hedge(W){for(const s of [-1,1])W.push(B(0x3f9442,0,.7,s*(A+1.7),A*2+4,1.4,1.3,true),B(0x3f9442,s*(A+1.7),.7,0,1.3,1.4,A*2+4,true));

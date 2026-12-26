@@ -65,12 +65,12 @@ let DOG=null;
 function dogOn(){return SV.dog!==false}
 function dogVis(){const on=dogOn()&&(INGAME.includes(state)||state==='over'||state==='clear')&&P&&!P.dead;if(on&&!DOG){const m=npcMesh('dog');m.scale.setScalar(.72);scene.add(m);DOG={m,x:P.x-1.5,z:P.z-1,tgt:null,bite:0,face:0}}if(DOG)DOG.m.visible=on}
 function dogUpdate(dt){if(!dogOn()||!DOG)return;const d=DOG;d.bite-=dt;let gx=P.x-Math.sin(P.face)*1.6+Math.cos(P.face)*1.2,gz=P.z-Math.cos(P.face)*1.6-Math.sin(P.face)*1.2,sp=7.5;
-  if(d.tgt&&(U.indexOf(d.tgt)<0))d.tgt=null;
+  if(d.tgt&&(U.indexOf(d.tgt)<0))d.tgt=null;d.carryT=Math.max(0,(d.carryT||0)-dt);
   if(!d.tgt){let best=null,bd=11;for(const u of U){if(u.type==='xp')continue;const dd=Math.hypot(u.x-d.x,u.z-d.z);if(dd<bd&&Math.hypot(u.x-P.x,u.z-P.z)>2.5){bd=dd;best=u}}d.tgt=best}
-  if(d.tgt){gx=d.tgt.x;gz=d.tgt.z;sp=9;if(Math.hypot(gx-d.x,gz-d.z)<.8){d.tgt.x=P.x;d.tgt.z=P.z;d.tgt.y=1;SV.dogF=(SV.dogF||0)+1;if(SV.dogF>=100)badge('dog');d.tgt=null}}
+  if(d.tgt){gx=d.tgt.x;gz=d.tgt.z;sp=9;if(Math.hypot(gx-d.x,gz-d.z)<.8){d.tgt.x=P.x;d.tgt.z=P.z;d.tgt.y=1;d.carryT=1.1;SV.dogF=(SV.dogF||0)+1;if(SV.dogF>=100)badge('dog');d.tgt=null}}
   const z=d.bite<=0?Z.find(q=>!q.dead&&q.rise>=1&&q.type!=='boss'&&Math.hypot(q.x-d.x,q.z-d.z)<3.5):null;if(z){gx=z.x;gz=z.z;sp=10;if(Math.hypot(z.x-d.x,z.z-d.z)<1){damage(z,1,z.x-d.x,z.z-d.z);d.bite=2.5;puff(z.x,.8,z.z,0x2b2b2b,4,3);if(Math.random()<.4)showDmg(d.x,1.6,d.z,t('dogBark'),'')}}
   const dx=gx-d.x,dz=gz-d.z,dd=Math.hypot(dx,dz);if(dd>.15){const v=Math.min(dd,sp*dt*(dd>8?1.6:1));d.x+=dx/dd*v;d.z+=dz/dd*v;d.face=Math.atan2(dx,dz)}
-  if(Math.hypot(d.x-P.x,d.z-P.z)>18){d.x=P.x-1;d.z=P.z-1}d.m.position.set(d.x,dd>.3?Math.abs(Math.sin(time*16))*.12:0,d.z);d.m.rotation.y=d.face}
+  if(Math.hypot(d.x-P.x,d.z-P.z)>18){d.x=P.x-1;d.z=P.z-1}d.m.position.set(d.x,0,d.z);d.rf=lerpAngle(d.rf===undefined?d.face:d.rf,d.face,1-Math.exp(-dt*12));d.m.rotation.y=d.rf;const DD=d.m.userData.dog;if(DD)dogAnim(DD,{biteEv:d.bite>2.4,carry:d.carryT>0,near:Math.max(0,1-Math.hypot(P.x-d.x,P.z-d.z)/6),happy:d.carryT>0})}
 /* badges */
 const BADGES=[['kis','❄'],['efe','🧒'],['dark','🔦'],['daily','📅'],['quiz','❓'],['dog','🐶'],['nohit','🛡'],['allboss','👑'],['combo','🔥'],['rich','🪙'],['closet','👕'],['wave15','🌊']];
 function badge(id){SV.bd=SV.bd||{};if(SV.bd[id])return;SV.bd[id]=1;SV.c+=20;save();toast(t('badgeNew'),BADGES.find(b=>b[0]===id)[1]+' '+t('bd_'+id))}

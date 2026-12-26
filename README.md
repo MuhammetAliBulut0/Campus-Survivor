@@ -40,3 +40,10 @@ cd tests && python3 playtest_bots.py
 `index.html#debug` adresiyle açınca `window.KZG` hata ayıklama araçları kullanılabilir. Oyun içi Ayarlar'da bir Yönetici paneli de var.
 
 Claude ile birlikte geliştirildi.
+
+## Grafik yenileme (FAZ 1)
+
+Ana karakter, öğrenci zombisi, Karabaş ve Kampüs haritası yeniden yapıldı. Yeni toon shader, post-processing ve Düşük/Orta/Yüksek/Ultra kalite ayarı eklendi. Ayrıntılar, ölçümler ve önce/sonra görselleri: [docs/GRAFIK_FAZ1.md](docs/GRAFIK_FAZ1.md).
+
+Yeni kaynak dosyaları: `src/sdf.js` (organik modelleme), `src/gfx.js` (render ve kalite), `src/kampus.js`, `src/hero.js`, `src/zombie-v2.js`, `src/dog.js`.
+Grafik yenilemesinden önceki sürüm `yedek-grafik-oncesi` dalında duruyor.

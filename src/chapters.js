@@ -61,7 +61,7 @@ function npcParts(k){if(k==='efe'){const L=lookOf(),b=[S(0xffc107,0,.58,0,.42,.4
   for(const s of [-1,1])b.push(S(SKIN,s*.56,.64,.1,.14,.14,.14),S(0x6d4c41,s*.2,.08,.06,.17,.1,.24));
   return b}
 const NPCG={};
-function npcMesh(k){if(!NPCG[k])NPCG[k]=build(npcParts(k),.045);const g=NPCG[k],m=new THREE.Mesh(g.f,TOON);m.castShadow=true;if(g.l)m.add(new THREE.Mesh(g.l,OUT));return m}
+function npcMesh(k){if(k==='dog')return makeDog();if(!NPCG[k])NPCG[k]=build(npcParts(k),.045);const g=NPCG[k],m=new THREE.Mesh(g.f,TOON);m.castShadow=true;if(g.l)m.add(new THREE.Mesh(g.l,OUT));return m}
 const CAMS_CUT={W:[0,5.6,27,0,1.2,13],F:[0,2.1,20.8,0,1.35,15.6],PC:[1.5,1.85,19.4,0,1.5,16],OS:[1.5,2.5,19.8,0,1.2,10.5],ZC:[.8,2.1,14.6,0,1.7,10.8],N2:[-.6,2.6,25.2,1.3,1.3,16.8],NC:[.6,1.95,21.4,2.6,1.5,17.4],BOSS:[1.8,1.1,18.6,0,3.4,9.5],BZ:[3.4,3.6,24,0,2.3,11],GR:[0,3.2,25.5,0,1.6,13]};
 const SCENES={
  s0:{map:1,ph:2,z:[['ogr',-2.6,11.6],['spor',2.5,11.2],['prof',0,9.4]],rise:true,panels:[
@@ -109,7 +109,7 @@ function cutUpdate(dt){if(!CUT)return;camera.position.lerp(cutCam2,1-Math.exp(-d
 let admFrom='menu',admReset=false;
 function openAdm(){admFrom=setReturn;hideAll();state=admFrom==='pause'?'set':'mset';admReset=false;renderAdm();show('admOv')}
 function renderAdm(){const inRun=admFrom==='pause',c=(a,l,on)=>'<button class="chip'+(on?' on':'')+'" type="button" data-a="'+a+'">'+l+'</button>';
-  let h='<h4>'+t('admG')+'</h4><div class="row">'+c('allch',t('admAllCh'))+c('allc',t('admAllC'))+c('jet','+1000 '+t('admJet'))+c('god',t('admGod')+(SV.god?' ✓':''),SV.god)+'</div>';
+  let h='<h4>'+t('admG')+'</h4><div class="row">'+c('allch',t('admAllCh'))+c('allc',t('admAllC'))+c('jet','+1000 '+t('admJet'))+c('god',t('admGod')+(SV.god?' ✓':''),SV.god)+c('fps',t('admFps')+(SV.fps?' ✓':''),SV.fps)+'</div>';
   if(inRun)h+='<h4>'+t('admRun')+'</h4><div class="row">'+c('skip',t('admSkip'))+c('w10',t('admW10'))+c('bossnow',t('admBoss'))+c('killall',t('admKill'))+c('lvl',t('admLvl'))+c('ult',t('admUlt'))+c('ammo',t('admAmmo'))+c('clear',t('admClear'))+'</div>';
   else{h+='<h4>'+t('admMap')+'</h4><div class="row">'+[1,2,3,4,5].map(n=>c('map'+n,n+' · '+chName(n),SV.cs===n)).join('')+'</div>';
     h+='<h4>'+t('admStartW')+'</h4><div class="row">'+[1,4,5,9,10].map(n=>c('sw'+n,t('wave',n),admWave===n)).join('')+'</div>';
@@ -117,7 +117,7 @@ function renderAdm(){const inRun=admFrom==='pause',c=(a,l,on)=>'<button class="c
     h+='<h4>'+t('modesT')+'</h4><div class="row">'+c('mtime',t('mode_time'))+c('mboss',t('mode_boss'))+'</div>';
     h+='<h4>'+t('admDanger')+'</h4><div class="row">'+c('reset',admReset?t('admSure'):t('admReset'),admReset)+'</div>'}
   $('admL').innerHTML=h}
-$('admL').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;const a=b.dataset.a;audioInit();sfx('tick');
+$('admL').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;const a=b.dataset.a;audioInit();sfx('tick');if(a==='fps'){SV.fps=!SV.fps;save();renderAdm();return}
   if(a!=='reset')admReset=false;
   if(a==='allch'){SV.ch=6;SV.xp=6;for(const k of ['s0','e1','e2','e3','e4','e5'])SV.seen[k]=1;toast(t('admOk'),t('admAllCh'))}
   else if(a==='allc'){SV.o=COSTUMES.map(c=>c.id);SV.xw=Math.max(SV.xw,10);toast(t('admOk'),t('admAllC'))}
