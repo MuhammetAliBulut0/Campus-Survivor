@@ -182,3 +182,17 @@ Hiçbir testte kod hatası çıkmadı.
 ## 5. tur · Grafik yenileme FAZ 1
 
 Bu turun bütün sonuçları ve ölçümleri [GRAFIK_FAZ1.md](GRAFIK_FAZ1.md) dosyasında. Ham veriler: `sim_results_v5.json`, `device_results_v5.json`.
+
+## 6. tur · Hata avı (rastgele oyuncu testi)
+
+Bildirilen hatalar:
+1. **Kol havada kalıyor:** Kitap atış animasyonu oyunun zamanlayıcısına bağlıydı. Oyun durduğunda (ara sahne, duraklatma, bölüm sonu) zamanlayıcı da donuyor, karakter atışın ortasında kalıyordu. Animasyon artık kendi saatiyle tamamlanıyor. Seri atışta da daha kısa ve alçak bir atış hareketi kullanılıyor; ölçümde kol zamanın sadece %3'ünde yukarıda. Menüdeki el sallama sürekli değil, ara ara yapılıyor.
+2. **Karakter kendi kendine yürüyor:** Tuş ve joystick durumu ekranlar arasında taşınabiliyordu. Tuşlar artık sadece oyun sırasında okunuyor; her menü, ara sahne, seviye ve duraklatma ekranında girişler sıfırlanıyor; pencere odak kaybında ve sekme gizlendiğinde de sıfırlanıyor. Oyun alanında tarayıcının sağ tık menüsü kapatıldı; bu menü açıkken bırakılan tuşun sinyali kaybolabiliyordu ve en olası sebep buydu.
+3. **Görünüm editörü:** Karakter arkasını dönüyor ve paneli kapatıyordu; artık kameraya dönük ve tamamen görünüyor. Kıvırcık saçtaki koyu kontur lekeleri giderildi.
+
+Rastgele oyuncu testi (`tests/fuzz.py`): Her oturumda rastgele tuş/fare/dokunmatik hareketleri, iki parmak, ulti, duraklatma, kalite değiştirme, seviye kartları, quiz cevapları, bölüm sonu ve yeniden başlama yapılıyor. Her hareketten sonra hiçbir şeye basılmazken karakterin yerinde durduğu, takılı tuş/joystick olmadığı ve kolun havada kalmadığı kontrol ediliyor.
+- 1. tur: 3 cihaz profili (masaüstü, telefon, tablet) × 12 mod (6 bölüm + 6 mod), 36 oturum. JS hatası, takılı tuş, kendi kendine yürüme ve takılan ekran yok. 6 uyarı test betiğinin kendi zamanlama hatasıydı, betik düzeltildi.
+- 2. tur (son düzeltmelerle): Masaüstü (Düşük) ve telefon (Orta) için 24 oturum, sorun 0.
+- 10 cihaz test oyuncusu: geçti (D3 otomatik atış, bilinen headless kare hızı farkı).
+- Hızlı bot testi: usta bot Kampüs'ü 3 oyunun 3'ünde bitirdi.
+- Gözle kontrol: menü, dolap, görünüm editörü (4 saç stili), FPS/kuş bakışı kamera, Çoğalt ultisi, gece, boss, 6 harita (`tests/visual.py`).

@@ -1,0 +1,462 @@
+[
+ {
+  "key": "desk:story1",
+  "issues": [
+   "arm raised in cut [2.7804588035314657, 0.6115907076491448]"
+  ],
+  "actions": 18,
+  "states": {
+   "cut": 3,
+   "play": 18,
+   "pause": 1,
+   "clear": 2,
+   "menu": 1
+  },
+  "idle_checks": 15,
+  "errors": []
+ },
+ {
+  "key": "desk:story2",
+  "issues": [
+   "arm raised in cut [2.778502907148672, 0.7555431877336747]"
+  ],
+  "actions": 21,
+  "states": {
+   "play": 21,
+   "level": 1,
+   "pause": 2,
+   "clear": 1,
+   "cut": 2,
+   "menu": 1
+  },
+  "idle_checks": 17,
+  "errors": []
+ },
+ {
+  "key": "desk:story3",
+  "issues": [
+   "arm raised in cut [2.7424136147794416, -0.5437159309289623]"
+  ],
+  "actions": 23,
+  "states": {
+   "play": 23,
+   "pause": 3,
+   "clear": 1,
+   "cut": 1,
+   "menu": 1
+  },
+  "idle_checks": 19,
+  "errors": []
+ },
+ {
+  "key": "desk:story4",
+  "issues": [],
+  "actions": 27,
+  "states": {
+   "play": 27,
+   "level": 5,
+   "pause": 3
+  },
+  "idle_checks": 19,
+  "errors": []
+ },
+ {
+  "key": "desk:story5",
+  "issues": [
+   "arm raised in cut [2.868880157608355, -0.6747622254376535]"
+  ],
+  "actions": 21,
+  "states": {
+   "play": 21,
+   "clear": 4,
+   "cut": 2,
+   "menu": 4,
+   "pause": 1
+  },
+  "idle_checks": 16,
+  "errors": []
+ },
+ {
+  "key": "desk:story6",
+  "issues": [],
+  "actions": 23,
+  "states": {
+   "play": 23,
+   "pause": 1,
+   "level": 2
+  },
+  "idle_checks": 20,
+  "errors": []
+ },
+ {
+  "key": "desk:daily",
+  "issues": [
+   "arm raised while paused [2.9, 2.9]"
+  ],
+  "actions": 17,
+  "states": {
+   "play": 17,
+   "pause": 2,
+   "level": 3,
+   "clear": 1,
+   "menu": 1
+  },
+  "idle_checks": 11,
+  "errors": []
+ },
+ {
+  "key": "desk:efe",
+  "issues": [],
+  "actions": 18,
+  "states": {
+   "play": 18,
+   "pause": 1,
+   "level": 1,
+   "clear": 2,
+   "menu": 2
+  },
+  "idle_checks": 14,
+  "errors": []
+ },
+ {
+  "key": "desk:yurt",
+  "issues": [],
+  "actions": 15,
+  "states": {
+   "play": 15,
+   "level": 2
+  },
+  "idle_checks": 13,
+  "errors": []
+ },
+ {
+  "key": "desk:quiz",
+  "issues": [],
+  "actions": 19,
+  "states": {
+   "play": 19,
+   "level": 1,
+   "quiz": 2,
+   "clear": 1,
+   "menu": 1,
+   "pause": 1
+  },
+  "idle_checks": 16,
+  "errors": []
+ },
+ {
+  "key": "desk:time",
+  "issues": [],
+  "actions": 21,
+  "states": {
+   "play": 21,
+   "pause": 3,
+   "level": 2
+  },
+  "idle_checks": 16,
+  "errors": []
+ },
+ {
+  "key": "desk:boss",
+  "issues": [],
+  "actions": 19,
+  "states": {
+   "play": 19,
+   "clear": 1,
+   "menu": 1,
+   "level": 1,
+   "pause": 2
+  },
+  "idle_checks": 15,
+  "errors": []
+ },
+ {
+  "key": "phone:story1",
+  "issues": [
+   "arm raised in cut [2.791994164274805, -0.7307051709457516]",
+   "arm raised in cut [2.78383674187897, 0.2634522570874446]"
+  ],
+  "actions": 20,
+  "states": {
+   "cut": 5,
+   "play": 20,
+   "clear": 2,
+   "menu": 2,
+   "level": 2,
+   "pause": 1
+  },
+  "idle_checks": 15,
+  "errors": []
+ },
+ {
+  "key": "phone:story2",
+  "issues": [],
+  "actions": 17,
+  "states": {
+   "play": 17,
+   "pause": 1,
+   "level": 1,
+   "clear": 1,
+   "menu": 1
+  },
+  "idle_checks": 14,
+  "errors": []
+ },
+ {
+  "key": "phone:story3",
+  "issues": [],
+  "actions": 16,
+  "states": {
+   "play": 16,
+   "pause": 2
+  },
+  "idle_checks": 14,
+  "errors": []
+ },
+ {
+  "key": "phone:story4",
+  "issues": [],
+  "actions": 17,
+  "states": {
+   "play": 17,
+   "level": 1
+  },
+  "idle_checks": 16,
+  "errors": []
+ },
+ {
+  "key": "phone:story5",
+  "issues": [],
+  "actions": 17,
+  "states": {
+   "play": 17,
+   "level": 1
+  },
+  "idle_checks": 16,
+  "errors": []
+ },
+ {
+  "key": "phone:story6",
+  "issues": [],
+  "actions": 19,
+  "states": {
+   "play": 19
+  },
+  "idle_checks": 19,
+  "errors": []
+ },
+ {
+  "key": "phone:daily",
+  "issues": [],
+  "actions": 15,
+  "states": {
+   "play": 15,
+   "pause": 1
+  },
+  "idle_checks": 14,
+  "errors": []
+ },
+ {
+  "key": "phone:efe",
+  "issues": [],
+  "actions": 23,
+  "states": {
+   "play": 23,
+   "clear": 1,
+   "menu": 1
+  },
+  "idle_checks": 22,
+  "errors": []
+ },
+ {
+  "key": "phone:yurt",
+  "issues": [],
+  "actions": 15,
+  "states": {
+   "play": 15,
+   "level": 1,
+   "pause": 1,
+   "clear": 1,
+   "menu": 1
+  },
+  "idle_checks": 11,
+  "errors": []
+ },
+ {
+  "key": "phone:quiz",
+  "issues": [],
+  "actions": 14,
+  "states": {
+   "play": 14,
+   "level": 1,
+   "clear": 1,
+   "menu": 1
+  },
+  "idle_checks": 12,
+  "errors": []
+ },
+ {
+  "key": "phone:time",
+  "issues": [],
+  "actions": 16,
+  "states": {
+   "play": 16,
+   "clear": 2,
+   "menu": 2
+  },
+  "idle_checks": 14,
+  "errors": []
+ },
+ {
+  "key": "phone:boss",
+  "issues": [],
+  "actions": 16,
+  "states": {
+   "play": 16,
+   "clear": 1,
+   "menu": 1,
+   "level": 1
+  },
+  "idle_checks": 14,
+  "errors": []
+ },
+ {
+  "key": "tablet:story1",
+  "issues": [],
+  "actions": 10,
+  "states": {
+   "cut": 4,
+   "play": 10,
+   "level": 2,
+   "clear": 1
+  },
+  "idle_checks": 7,
+  "errors": []
+ },
+ {
+  "key": "tablet:story2",
+  "issues": [],
+  "actions": 12,
+  "states": {
+   "play": 12,
+   "clear": 1
+  },
+  "idle_checks": 11,
+  "errors": []
+ },
+ {
+  "key": "tablet:story3",
+  "issues": [],
+  "actions": 12,
+  "states": {
+   "play": 12,
+   "level": 1
+  },
+  "idle_checks": 11,
+  "errors": []
+ },
+ {
+  "key": "tablet:story4",
+  "issues": [],
+  "actions": 14,
+  "states": {
+   "play": 14,
+   "pause": 1
+  },
+  "idle_checks": 13,
+  "errors": []
+ },
+ {
+  "key": "tablet:story5",
+  "issues": [],
+  "actions": 14,
+  "states": {
+   "play": 14,
+   "clear": 1,
+   "cut": 2,
+   "menu": 1,
+   "level": 1
+  },
+  "idle_checks": 12,
+  "errors": []
+ },
+ {
+  "key": "tablet:story6",
+  "issues": [],
+  "actions": 12,
+  "states": {
+   "play": 12,
+   "pause": 1,
+   "level": 1
+  },
+  "idle_checks": 10,
+  "errors": []
+ },
+ {
+  "key": "tablet:daily",
+  "issues": [],
+  "actions": 12,
+  "states": {
+   "play": 12,
+   "clear": 1,
+   "menu": 1,
+   "level": 1
+  },
+  "idle_checks": 10,
+  "errors": []
+ },
+ {
+  "key": "tablet:efe",
+  "issues": [],
+  "actions": 11,
+  "states": {
+   "play": 11
+  },
+  "idle_checks": 11,
+  "errors": []
+ },
+ {
+  "key": "tablet:yurt",
+  "issues": [],
+  "actions": 9,
+  "states": {
+   "play": 9,
+   "level": 1
+  },
+  "idle_checks": 8,
+  "errors": []
+ },
+ {
+  "key": "tablet:quiz",
+  "issues": [],
+  "actions": 12,
+  "states": {
+   "play": 12,
+   "pause": 2,
+   "level": 2,
+   "quiz": 2
+  },
+  "idle_checks": 7,
+  "errors": []
+ },
+ {
+  "key": "tablet:time",
+  "issues": [],
+  "actions": 10,
+  "states": {
+   "play": 10
+  },
+  "idle_checks": 10,
+  "errors": []
+ },
+ {
+  "key": "tablet:boss",
+  "issues": [],
+  "actions": 10,
+  "states": {
+   "play": 10
+  },
+  "idle_checks": 10,
+  "errors": []
+ }
+]

@@ -65,8 +65,8 @@ function heroHead(K,style){const sk=K.skin,h=K.hair,P=[
   E(0xff9aa2,-.25,.21,.33,.085,.045,.06,{op:'paint'}),E(0xff9aa2,.25,.21,.33,.085,.045,.06,{op:'paint'}),
   E(0x000000,0,.38,0,.5,.44,.47,{op:'occ'})];
   const cap=E(h,0,.43,-.02,.5,.45,.47,{clip:[0,-.5,.87,.07],k:.012});
-  if(style===1){P.push(Object.assign(cap,{rx:.49,ry:.44,rz:.46}));for(let i=0;i<22;i++){const a=i*2.39996,yy=.2+((i*.618)%1)*.6,r=.5*Math.sqrt(1-((yy-.43)/.5)**2)+.02;const z=Math.sin(a)*r-.04;if(z>.2&&yy<.62)continue;P.push(E(h,Math.cos(a)*r,yy,z,.11,.11,.11,{k:.03}))}
-    for(let i=0;i<5;i++)P.push(E(h,-.3+i*.15,.62-Math.abs(i-2)*.03,.33-Math.abs(i-2)*.03,.1,.09,.09,{k:.03}))}
+  if(style===1){P.push(Object.assign(cap,{rx:.49,ry:.44,rz:.46}));for(let i=0;i<22;i++){const a=i*2.39996,yy=.2+((i*.618)%1)*.6,r=.5*Math.sqrt(1-((yy-.43)/.5)**2)+.02;const z=Math.sin(a)*r-.04;if(z>.2&&yy<.62)continue;P.push(E(h,Math.cos(a)*r,yy,z,.12,.12,.12,{k:.07}))}
+    for(let i=0;i<5;i++)P.push(E(h,-.3+i*.15,.62-Math.abs(i-2)*.03,.33-Math.abs(i-2)*.03,.1,.09,.09,{k:.06}))}
   else{P.push(cap);
     if(style===2){for(const s of [-1,1])P.push(Cp(h,s*.12,.72,.3,s*.36,.55,.3,.06,.04,{k:.03}))}
     else{const B=[[-.3,.04],[-.13,.0],[.05,-.02],[.22,.03]];for(const b of B)P.push(Cp(h,b[0]*.8,.7,.28,b[0]+b[1]*2,.5,.42,.075,.022,{k:.015}));
@@ -94,7 +94,7 @@ function heroGeo(id,pal){const cd=costumeDef(id),L=lookOf(),key=id+'|'+(pal||'')
     legL:sdPart(heroLeg(K,-1),[-.17,-.6,-.17],[.17,.07,.3],.022,T),legR:sdPart(heroLeg(K,1),[-.17,-.6,-.17],[.17,.07,.3],.022,T),
     torso:sdPart(heroTorso(K),[-.42,-.13,-.34],[.42,.64,.34],.026,T,{ao:.6}),
     armL:sdPart(heroArm(K,-1),[-.14,-.45,-.13],[.14,.15,.16],.022,T),armR:sdPart(heroArm(K,1),[-.14,-.45,-.13],[.14,.15,.16],.022,T),
-    head:sdPart(hp,[-.56,-.12,-.56],[.56,.86,.56],.024,T,{ao:.3}),bag:sdPart(heroBag(K),[-.33,-.5,-.34],[.33,.2,.06],.021,T)};
+    head:sdPart(hp,[-.56,-.12,-.56],[.56,.86,.56],.024,st===1?.011:T,{ao:.3}),bag:sdPart(heroBag(K),[-.33,-.5,-.34],[.33,.2,.06],.021,T)};
   const hb=heroHairBit(K,st);if(hb)G.bit=sdPart(hb,st===3?[-.22,-.32,-.25]:[-.2,-.06,-.2],st===3?[.22,.18,.18]:[.2,.3,.2],.016,T);
   G.brow=build([S(K.hair,0,0,0,.075,.022,.02,false)],0);G.book=build([B(0x3c7dff,0,0,0,.26,.07,.2),B(0xfff6e0,.012,0,0,.25,.05,.18,false)],.012);
   // face anchor points from the head SDF
@@ -134,14 +134,15 @@ function poseRigV2(r,x,z,face,walk,mag,throwT,dead,opt){const S_=r.st;opt=opt||{
   if(opt.ultEv){S_.ult=.95}
   S_.hurt=Math.max(0,S_.hurt-dt);S_.ult=Math.max(0,S_.ult-dt);S_.dd=dead?Math.min(1,S_.dd+dt*1.8):Math.max(0,S_.dd-dt*4);
   const ph=S_.ph,sn=Math.sin(ph),cs=Math.cos(ph),br=Math.sin(time*2.3),hu=S_.hurt/.42,ul=S_.ult>0?1-S_.ult/.95:0,ulOn=S_.ult>0,win=!!opt.win,wave=!!opt.wave;
-  let th=throwT>0?1-throwT/.28:-1;
+  if(throwT>(S_.lastTT===undefined?0:S_.lastTT)+.04&&throwT>.2){const iv=S_.th0!==undefined?time-S_.th0:9;S_.thL=Math.max(.16,Math.min(.28,iv*.9));S_.thA=iv<.4?.55:1;S_.th0=time}S_.lastTT=throwT;
+  let th=S_.th0!==undefined?(time-S_.th0)/(S_.thL||.28):-1;if(th>1||th<0)th=-1;const tA=S_.thA||1;
   // root
   let ry=0;if(ulOn)ry=ease(ul/.7)*Math.PI*2;
   let jump=0;if(ulOn)jump=Math.sin(Math.min(1,ul/.6)*Math.PI)*.55;if(win)jump=Math.max(0,Math.sin(time*7))*.3;
   r.root.position.set(x,jump,z);r.root.rotation.set(0,S_.f+ry,0);
   // lean: run forward, throw rock, hurt back
   let lean=.2*rb,sq=1;
-  if(th>=0){if(th<.35){const a=ease(th/.35);lean+=-.14*a;sq=1-.06*a}else{const a=ease((th-.35)/.3),b=ease((th-.65)/.35);lean+=-.14+.4*a-.12*b;sq=.94+.1*a-.04*b}}
+  if(th>=0){const k=tA;if(th<.35){const a=ease(th/.35);lean+=-.14*a*k;sq=1-.06*a*k}else{const a=ease((th-.35)/.3),b=ease((th-.65)/.35);lean+=(-.14+.4*a-.12*b)*k;sq=1+(-.06+.1*a-.04*b)*k}}
   if(hu>0)lean-=.35*Math.sin(hu*Math.PI);
   S_.lean+=(lean-S_.lean)*Math.min(1,dt*(th>=0?30:12));
   const bob=Math.abs(cs)*.05*rb+br*.006*(1-rb);
@@ -149,12 +150,12 @@ function poseRigV2(r,x,z,face,walk,mag,throwT,dead,opt){const S_=r.st;opt=opt||{
   // legs
   const la=sn*.78*rb;r.legL.rotation.set(la,0,-.03);r.legR.rotation.set(-la,0,.03);
   // torso twist + breathing
-  let tw=sn*.12*rb;if(th>=0){tw+=th<.35?.45*ease(th/.35):.45-.85*ease((th-.35)/.4)+.4*ease((th-.75)/.25)}
+  let tw=sn*.12*rb;if(th>=0){tw+=(th<.35?.45*ease(th/.35):.45-.85*ease((th-.35)/.4)+.4*ease((th-.75)/.25))*tA}
   r.torso.rotation.set(0,tw,0);r.torso.scale.set(1,1+br*.012*(1-rb),1);
   // arms
   let aL=-sn*.75*rb+br*.03,aR=sn*.75*rb-br*.03,zL=-.16-.1*rb,zR=.16+.1*rb;
   r.book.visible=false;
-  if(th>=0){if(th<.35){const a=ease(th/.35);aR=aR*(1-a)+2.5*a;zR=.16+.1*a;aL=aL*(1-a)-1.1*a}else{const a=ease((th-.35)/.28),b=ease((th-.63)/.37);aR=2.5-3.6*a+.6*b;aL=-1.1+1.3*a;zR=.26-.1*a}r.book.visible=th<.42}
+  if(th>=0){const pk=.4+2.1*tA;if(th<.35){const a=ease(th/.35);aR=aR*(1-a)+pk*a;zR=.16+.1*a;aL=aL*(1-a)-1.1*tA*a}else{const a=ease((th-.35)/.28),b=ease((th-.63)/.37);aR=pk-(pk+1.1)*a+(.6+aR*.4)*b;aL=-1.1*tA+(1.1*tA+.2)*a;zR=.26-.1*a}r.book.visible=th<.42}
   if(hu>0){const k=Math.sin(hu*Math.PI);aL=aL*(1-k)-.9*k;aR=aR*(1-k)-.9*k;zL-=.5*k;zR+=.5*k}
   if(ulOn||win){const k=ulOn?Math.min(1,ul*4):1;aL=aL*(1-k)+2.9*k;zL=zL*(1-k)-.35*k;aR=aR*(1-k)+(win?3.0+Math.sin(time*14)*.15:2.9)*k;zR=zR*(1-k)+.35*k}
   if(wave&&!ulOn){aR=2.75+Math.sin(time*9)*.12;zR=.5+Math.sin(time*9)*.25}

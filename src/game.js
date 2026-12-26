@@ -549,7 +549,7 @@ function applyEnv(p){const EV=curMap===1?ENVK:ENV,i=Math.min(1,Math.floor(p)),f=
 const INGAME=['play','level','pause','ult','set'];
 function animPlayer(){if(!rig||!P)return;const inPlay=INGAME.includes(state);
   const wv=state==='shop'||state==='look'||state==='menu'||state==='name'||state==='diff';
-  if(rig.v2){poseRigV2(rig,P.x,P.z,P.face,P.walk,state==='play'?P.mag2:0,P.throwT,P.dead,{hp:P.hp,ultEv:P._ultEv,win:state==='clear',wave:wv});P._ultEv=0}else poseRig(rig,P.x,P.z,P.face,P.walk,state==='play'?P.mag2:0,P.throwT,P.dead);
+  if(rig.v2){poseRigV2(rig,P.x,P.z,(state==='look'||state==='shop')?Math.atan2(camera.position.x-P.x,camera.position.z-P.z)-.35:P.face,P.walk,state==='play'?P.mag2:0,P.throwT,P.dead,{hp:P.hp,ultEv:P._ultEv,win:state==='clear',wave:wv&&(time%7)<1.8});P._ultEv=0}else poseRig(rig,P.x,P.z,P.face,P.walk,state==='play'?P.mag2:0,P.throwT,P.dead);
   if(!rig.v2&&wv)rig.hR.position.set(.62,1.05+Math.sin(time*9)*.09,.1);if(false&&state==='shop'||state==='look'||state==='menu'||state==='name'||state==='diff')rig.hR.position.set(.62,1.05+Math.sin(time*9)*.09,.1);
   rig.root.visible=!(cam==='fps'&&inPlay)&&!(state==='play'&&((P.inv>0&&P.dashT<=0&&Math.floor(P.inv*14)%2)||(P.invisT>0&&Math.floor(time*10)%3===0)));
   P.bmat.compose(_p.set(P.x,.12,P.z),_qi,_s.set(.62,1,.62))}
@@ -558,7 +558,7 @@ function camUpdate(dt){const portrait=camera.aspect<.85;let fov;
   const show=!INGAME.includes(state);
   if(state==='cut'){fov=portrait?64:50}
   else if(show){menuA+=dt*(state==='shop'||state==='look'?.45:.15);const sh=state==='shop'||state==='look',R=sh?(portrait?7.6:5.2):state==='over'?6:8,Hh=sh?2.4:3.4;
-    camPos.set(P.x+Math.sin(menuA)*R,Hh,P.z+Math.cos(menuA)*R);camLook.set(P.x,sh?(portrait?-1:.9):1.1,P.z);fov=portrait?62:(sh?42:48);
+    camPos.set(P.x+Math.sin(menuA)*R,Hh,P.z+Math.cos(menuA)*R);camLook.set(P.x,sh?(portrait?-1:(state==='look'?-.2:.9)):1.1,P.z);if(state==='look'){camPos.y=1.9}fov=portrait?62:(sh?42:48);
     const k=1-Math.exp(-dt*3);camera.position.lerp(camPos,k);curLook.lerp(camLook,k)}
   else if(cam==='fps'){fov=portrait?80:70;const bob=Math.sin(P.walk*2)*.05*P.mag2,cp=Math.cos(P.pitch);camera.position.set(P.x,EYE+bob,P.z);curLook.set(P.x+Math.sin(P.cy)*cp*10,EYE+bob+Math.sin(P.pitch)*10,P.z+Math.cos(P.cy)*cp*10)}
   else if(cam==='tps'){fov=portrait?72:60;const fx=Math.sin(P.cy),fz=Math.cos(P.cy),D=portrait?6.2:5.4,pc=Math.cos(P.pitch*.6);
@@ -617,10 +617,11 @@ const UPS=[
  {id:'ult',b:'ULT',c:'#2ec4b6',max:4,d:()=>{const c=ULTS[P.ult].cd*P.pcdMul;return tup('ult',1,nf(c),nf(c*.85))},f:()=>{P.pcdMul*=.85}}];
 
 /* ===== flow & menus ===== */
-function show(id){$(id).classList.add('on')}
+function inputReset(){for(const k in K)K[k]=0;fireHeld=false;tapQ=0;if(joy.id!==null||joy.x||joy.y)joyEnd();if(look.id!==null)lookEnd()}
+function show(id){inputReset();$(id).classList.add('on')}
 function hide(id){$(id).classList.remove('on')}
 const OVS=['quizOv','lookOv','menu','shopOv','lvOv','pauseOv','overOv','ultOv','nameOv','diffOv','setOv','chOv','misOv','clrOv','admOv'];
-function hideAll(){OVS.forEach(hide)}
+function hideAll(){inputReset();OVS.forEach(hide)}
 function joyEnd(){joy.id=null;joy.x=joy.y=0;$('jb').style.display='none'}
 function lookEnd(){look.id=null;fireHeld=false;$('fire').classList.remove('on')}
 function upCard(id,badge,col,title,desc,foot,cls){return '<button class="up'+(cls||'')+'" type="button" data-id="'+id+'"><b class="ic" style="background:'+col+'">'+badge+'</b><strong>'+title+'</strong><small>'+desc+'</small>'+(foot?'<span class="lv">'+foot+'</span>':'')+'</button>'}
@@ -727,11 +728,11 @@ function cycleCam(){cam=CAMS[(CAMS.indexOf(cam)+1)%3];SV.cam=cam;save();joyEnd()
 
 /* ===== input ===== */
 const KM={KeyA:'l',KeyD:'r',KeyW:'u',KeyS:'d',ArrowUp:'u',ArrowDown:'d',ArrowLeft:'tl',ArrowRight:'tr',KeyQ:'tl',KeyE:'tr'};
-addEventListener('keydown',e=>{if(e.target&&e.target.tagName==='INPUT')return;const k=KM[e.code];if(k){K[k]=1;if(state==='play')e.preventDefault()}
+addEventListener('keydown',e=>{if(e.target&&e.target.tagName==='INPUT')return;const k=KM[e.code];if(k&&state==='play'){K[k]=1;if(state==='play')e.preventDefault()}
   if(e.code==='KeyJ'||e.code==='KeyF')K.fire=1;
   if(state!=='play')return;if(e.code==='Space'){e.preventDefault();usePower()}if(e.code==='KeyC')cycleCam();if(e.code==='KeyP'||e.code==='Escape')pause()});
 addEventListener('keyup',e=>{const k=KM[e.code];if(k)K[k]=0;if(e.code==='KeyJ'||e.code==='KeyF')K.fire=0});
-addEventListener('blur',()=>{for(const k in K)K[k]=0;fireHeld=false});
+addEventListener('blur',inputReset);wrap.addEventListener('contextmenu',e=>{if(INGAME.includes(state))e.preventDefault()});addEventListener('contextmenu',e=>{if(!wrap.contains(e.target)||state!=='play')inputReset()});document.addEventListener('visibilitychange',()=>{if(document.hidden)inputReset()});addEventListener('pointerup',e=>{if(e.pointerId===joy.id)joyEnd();if(e.pointerId===look.id)lookEnd();if(e.pointerId===mouseFire){mouseFire=null;fireHeld=false}});
 const fireB=$('fire');let fireId=null;
 fireB.addEventListener('pointerdown',e=>{e.preventDefault();if(state!=='play')return;fireId=e.pointerId;fireHeld=true;tapQ=.35;fireB.classList.add('on');audioInit();try{fireB.setPointerCapture(e.pointerId)}catch(err){}});
 const fireEnd=e=>{if(e.pointerId!==fireId)return;fireId=null;fireHeld=false;fireB.classList.remove('on')};
@@ -770,7 +771,7 @@ const fontWait=document.fonts&&document.fonts.load?document.fonts.load('800 40px
 Promise.race([fontWait,new Promise(r=>setTimeout(r,1800))]).then(()=>{
   gfxApply();buildWorld(SV.cs);buildModels();RD=DIFFS[SV.diff]||DIFFS.orta;setPlayer(newPlayer());setCostume(SV.s);enterMenu();
   $('start').disabled=false;$('start').textContent=t('start');
-  if(location.hash==='#debug')window.KZG={get R(){return renderer},get DOG(){return DOG},get rig(){return rig},gq:k=>{GQK=k;SV.gq=k;gfxApplyAll()},get P(){return P},get st(){return state},get Z(){return Z},get BR(){return BR},wave:w=>{wave=w-1;toSpawn=0;for(const q of Z)if(!q.dead)killZ(q)},ult:id=>{P.ult=id;P.pw=1;usePower()},cam:c=>{cam=c},lv:()=>addXP(P.need),brk:()=>{for(const b of BR.slice())breakObj(b,0,0)},cost:id=>{if(!SV.o.includes(id))SV.o.push(id);SV.s=id;setCostume(id)},kill:()=>{for(const q of Z)if(!q.dead)killZ(q)},jet:n=>{SV.c=n},ph:p=>{phase=p},spawn:(ty,x,z)=>{const q=spawnZombie(ty,x,z);if(q)q.rise=1;return !!q},freeze:()=>{for(const q of Z)q.stun=99},fire:v=>{fireHeld=v},xw:n=>{SV.xw=n},wt:v=>{waveT=v},get wv(){return [wave,waveT,toSpawn]},get tg(){return P.tgt?(P.tgt.D?'z':'b'):null},scene:id=>playScene(id,()=>enterMenu()),get cut(){return CUT?CUT.i:-1},tap:()=>cutTap(),ch:n=>{SV.ch=Math.max(SV.ch,n);selectChapter(n);enterMenu()},clear:()=>{clearT=.01},setMode:m=>{pendingMode=m},sim:o=>runSim(o),get efe(){return EFE?[EFE.hp,EFE.x,EFE.z]:null},get dog(){return DOG?[DOG.x,DOG.z]:null},get bd(){return SV.bd||{}},quizAns:ok=>{const b=[...$('qA').children].find(c=>(c.dataset.v===QCUR.right)===ok);b&&b.click()},step:n=>{for(let i=0;i<n&&state==='play';i++){time+=1/30;update(1/30);treeUpdate(1/30)}},get trees(){return [TREES.length,TREES.filter(t=>t.fall).length,COL.filter(c=>c.tree).length]},treeAt:()=>{const c=COL.find(c=>c.tree);return c?[c.x,c.z]:null},musRender:async(th,oc)=>{const sac=ac,sg=musG;ac=oc;musG=oc.createGain();musG.connect(oc.destination);const sp=60/MUS[th].bpm/4;for(let i=0,t=.05;t<7.5;i++,t+=sp)musPlay(th,i,t);const buf=await oc.startRendering();ac=sac;musG=sg;const d=buf.getChannelData(0);let s=0,pk=0;for(let i=0;i<d.length;i++){s+=d[i]*d[i];pk=Math.max(pk,Math.abs(d[i]))}return {rms:+Math.sqrt(s/d.length).toFixed(3),peak:+pk.toFixed(3)}},diffSet:d=>{SV.diff=d},boss:()=>{bossPending=.01},get sv(){return SV},mt:v=>{modeT=v},get mode(){return mode}};
+  if(location.hash==='#debug')window.KZG={get K(){return K},get joy(){return joy},get R(){return renderer},get DOG(){return DOG},get rig(){return rig},gq:k=>{GQK=k;SV.gq=k;gfxApplyAll()},get P(){return P},get st(){return state},get Z(){return Z},get BR(){return BR},wave:w=>{wave=w-1;toSpawn=0;for(const q of Z)if(!q.dead)killZ(q)},ult:id=>{P.ult=id;P.pw=1;usePower()},cam:c=>{cam=c},lv:()=>addXP(P.need),brk:()=>{for(const b of BR.slice())breakObj(b,0,0)},cost:id=>{if(!SV.o.includes(id))SV.o.push(id);SV.s=id;setCostume(id)},kill:()=>{for(const q of Z)if(!q.dead)killZ(q)},jet:n=>{SV.c=n},ph:p=>{phase=p},spawn:(ty,x,z)=>{const q=spawnZombie(ty,x,z);if(q)q.rise=1;return !!q},freeze:()=>{for(const q of Z)q.stun=99},fire:v=>{fireHeld=v},xw:n=>{SV.xw=n},wt:v=>{waveT=v},get wv(){return [wave,waveT,toSpawn]},get tg(){return P.tgt?(P.tgt.D?'z':'b'):null},scene:id=>playScene(id,()=>enterMenu()),get cut(){return CUT?CUT.i:-1},tap:()=>cutTap(),ch:n=>{SV.ch=Math.max(SV.ch,n);selectChapter(n);enterMenu()},clear:()=>{clearT=.01},setMode:m=>{pendingMode=m},sim:o=>runSim(o),get efe(){return EFE?[EFE.hp,EFE.x,EFE.z]:null},get dog(){return DOG?[DOG.x,DOG.z]:null},get bd(){return SV.bd||{}},quizAns:ok=>{const b=[...$('qA').children].find(c=>(c.dataset.v===QCUR.right)===ok);b&&b.click()},step:n=>{for(let i=0;i<n&&state==='play';i++){time+=1/30;update(1/30);treeUpdate(1/30)}},get trees(){return [TREES.length,TREES.filter(t=>t.fall).length,COL.filter(c=>c.tree).length]},treeAt:()=>{const c=COL.find(c=>c.tree);return c?[c.x,c.z]:null},musRender:async(th,oc)=>{const sac=ac,sg=musG;ac=oc;musG=oc.createGain();musG.connect(oc.destination);const sp=60/MUS[th].bpm/4;for(let i=0,t=.05;t<7.5;i++,t+=sp)musPlay(th,i,t);const buf=await oc.startRendering();ac=sac;musG=sg;const d=buf.getChannelData(0);let s=0,pk=0;for(let i=0;i<d.length;i++){s+=d[i]*d[i];pk=Math.max(pk,Math.abs(d[i]))}return {rms:+Math.sqrt(s/d.length).toFixed(3),peak:+pk.toFixed(3)}},diffSet:d=>{SV.diff=d},boss:()=>{bossPending=.01},get sv(){return SV},mt:v=>{modeT=v},get mode(){return mode}};
   requestAnimationFrame(tt=>{lastT=tt;loop(tt)});
 });
 }
