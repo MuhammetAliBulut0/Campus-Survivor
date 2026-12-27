@@ -554,7 +554,7 @@ function armReport(){if(!rig)return null;rig.root.updateMatrixWorld(true);const 
   return o}
 function animPlayer(){if(!rig||!P)return;const inPlay=INGAME.includes(state);
   const wv=state==='shop'||state==='look'||state==='menu'||state==='name'||state==='diff';
-  if(rig.v2){poseRigV2(rig,P.x,P.z,(state==='look'||state==='shop')?Math.atan2(camera.position.x-P.x,camera.position.z-P.z)-.35:P.face,P.walk,state==='play'?P.mag2:0,P.throwT,P.dead,{hp:P.hp,ultEv:P._ultEv,win:state==='clear',wave:false,spray:state==='cut'&&P._sprayT>0});P._ultEv=0}else poseRig(rig,P.x,P.z,P.face,P.walk,state==='play'?P.mag2:0,P.throwT,P.dead);
+  if(rig.v2){poseRigV2(rig,P.x,P.z,(state==='look'||state==='shop')?Math.atan2(camera.position.x-P.x,camera.position.z-P.z)-.35:P.face,P.walk,state==='play'?P.mag2:0,P.throwT,P.dead,{hp:P.hp,ultEv:P._ultEv,win:state==='clear',wave:false,spray:state==='cut'&&P._sprayT>0,talk:state==='cut'&&CUT&&CUT.bub==='p'&&CUT.typ<CUT.full.length,ex:state==='cut'&&CUT&&CUT.bub==='p'?CUT.ex:null});P._ultEv=0}else poseRig(rig,P.x,P.z,P.face,P.walk,state==='play'?P.mag2:0,P.throwT,P.dead);
   rig.root.visible=!(cam==='fps'&&inPlay)&&!(state==='play'&&((P.inv>0&&P.dashT<=0&&Math.floor(P.inv*14)%2)||(P.invisT>0&&Math.floor(time*10)%3===0)));
   P.bmat.compose(_p.set(P.x,.12,P.z),_qi,_s.set(.62,1,.62))}
 const camPos=new THREE.Vector3(),camLook=new THREE.Vector3(),curLook=new THREE.Vector3(0,1,9);

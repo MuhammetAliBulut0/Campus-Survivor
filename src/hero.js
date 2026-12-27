@@ -144,6 +144,7 @@ function poseRigV2(r,x,z,face,walk,mag,throwT,dead,opt){const S_=r.st;if(r.rest)
   // root
   let ry=0;if(ulOn)ry=ease(ul/.7)*Math.PI*2;
   let jump=0;if(ulOn)jump=Math.sin(Math.min(1,ul/.6)*Math.PI)*.55;if(win)jump=Math.max(0,Math.sin(time*7))*.3;
+  if(opt.ex==='happy'&&!rb)jump+=Math.max(0,Math.sin(time*6))*.06;if(opt.ex==='scared')ry+=Math.sin(time*40)*.02;
   r.root.position.set(x,jump,z);r.root.rotation.set(0,S_.f+ry,0);
   // lean: run forward, throw rock, hurt back
   let lean=.2*rb,sq=1;
@@ -185,6 +186,8 @@ function poseRigV2(r,x,z,face,walk,mag,throwT,dead,opt){const S_=r.st;if(r.rest)
   if(hu>0){ec=3;mc=3;bA=-.4;bY=.01}
   if(ulOn||win){ec=2;mc=2;bY=.02}
   if(wave&&!ulOn&&!hu)mc=2;
+  const ex=opt.ex;if(ex==='happy'){ec=S_.blT>0?1:2;mc=2;bY=.02}else if(ex==='surprised'){ec=0;mc=1;bY=.03;bA=-.15}else if(ex==='scared'){ec=0;mc=3;bA=-.45;bY=.015}else if(ex==='sad'){ec=1;mc=3;bA=-.5}else if(ex==='angry'){bA=.45;bY=-.01}
+  if(opt.talk){const o=Math.sin(time*17)>0;mc=o?(mc===2?2:1):(mc===2?0:0)}
   if(S_.dd>.3){ec=3;mc=3}
   setCell(r.eL,ec);setCell(r.eR,ec);setCell(r.mo,mc);
   for(const s of ['L','R']){const b=s==='L'?r.browL:r.browR;b.position.copy(r.bp[s]);b.position.y+=bY;b.quaternion.copy(r.bq[s]);b.rotateZ((s==='L'?-1:1)*bA)}
