@@ -17,7 +17,8 @@ function humGeo(k){if(HUMG[k])return HUMG[k];const H=HUMS[k],T=.017,sk=H.skin,sd
   if(H.apron)tor.push(Rb(H.apron,0,.18,.17,.25,.3,.08,.07,{k:.03}),Rb(shade(H.apron,-.15),0,.12,.25,.12,.06,.02,.02,{op:'paint'}),Cp(H.apron,-.18,.48,.1,-.1,.35,.24,.02,.02,{k:.01}),Cp(H.apron,.18,.48,.1,.1,.35,.24,.02,.02,{k:.01}));
   if(H.check)for(let i=-3;i<=3;i++)tor.push(Rb(shade(H.shirt,-.18),i*.1,.35,0,.015,.3,.3,0,{op:'paint'}),Rb(shade(H.shirt,-.18),0,.2+i*.07,0,.4,.012,.3,0,{op:'paint'}));
   if(H.skirt)tor.push(Cp(0x6a4a3a,0,.1,0,0,-.3,0,.3,.36,{k:.06}),Rb(shade(H.shirt,.1),0,.3,.24,.03,.2,.04,.01,{op:'paint'}),E(shade(H.shirt,.18),-.1,.15,.25,.03,.03,.03,{op:'paint'}),E(shade(H.shirt,.18),.1,.15,.25,.03,.03,.03,{op:'paint'}));
-  const arm=s=>[Cp(H.shirt,0,.03,0,0,-.24,.02,.105,.09,{k:.03}),Cp(k==='sofor'?sk:sd,0,-.22,.02,0,-.27,.025,.086,.082,{k:.012}),E(sk,0,-.34,.035,.085,.095,.077,{k:.03}),E(sk,-s*.055,-.31,.08,.034,.048,.034,{k:.02})].concat(k==='sofor'?[Cp(sk,0,-.12,.02,0,-.27,.02,.09,.085,{k:.02})]:[]);
+  const arm=s=>[Cp(H.shirt,0,.03,0,0,-.17,.01,.105,.095,{k:.03}),E(H.shirt,0,-.17,.01,.093,.093,.093,{k:.03})];
+  const fore=s=>(k==='sofor'?[Cp(sk,0,0,0,0,-.12,.01,.088,.084,{k:.03})]:[Cp(H.shirt,0,0,0,0,-.09,.01,.092,.088,{k:.03}),Cp(sd,0,-.09,.01,0,-.13,.015,.086,.082,{k:.012})]).concat([E(sk,0,-.205,.022,.078,.088,.07,{k:.03}),E(sk,0,-.26,.03,.064,.042,.058,{k:.03}),E(sk,-s*.052,-.18,.072,.032,.046,.032,{k:.025})]);
   const hd=[E(sk,0,.36,0,.42,.37,.39,{k:.04}),E(sk,-.17,.22,.18,.18,.15,.16,{k:.09}),E(sk,.17,.22,.18,.18,.15,.16,{k:.09}),E(sk,0,.16,.12,.23,.15,.21,{k:.09}),E(sk,-.41,.3,0,.065,.09,.07,{k:.03}),E(sk,.41,.3,0,.065,.09,.07,{k:.03}),E(sk,0,.25,.38,.05,.042,.045,{k:.03}),
     E(0xff9aa2,-.23,.2,.31,.08,.04,.05,{op:'paint'}),E(0xff9aa2,.23,.2,.31,.08,.04,.05,{op:'paint'}),E(0,0,.36,0,.46,.41,.44,{op:'occ'})];
   if(H.hat!=='scarf')hd.push(E(H.hair,0,.38,-.06,.43,.36,.4,{clip:[0,-.3,.95,-.12],k:.02}),Cp(H.hair,-.38,.42,.05,-.41,.26,.12,.06,.03,{k:.02}),Cp(H.hair,.38,.42,.05,.41,.26,.12,.06,.03,{k:.02}));
@@ -29,7 +30,7 @@ function humGeo(k){if(HUMG[k])return HUMG[k];const H=HUMS[k],T=.017,sk=H.skin,sd
     for(let i=0;i<30;i++){const a=i*2.39996,y=.15+((i*.618)%1)*.7,x=Math.cos(a)*.5,z=Math.sin(a)*.5-.06;if(-.2*y+.98*z>-.02)continue;hd.push(E(i%2?0xffd23c:0xffffff,x,y,z,.04,.04,.04,{op:'paint'}))}}
   const hp=sdPrep(hd.map(p=>p));
   const G={k,H,legL:sdPart(leg(-1),[-.17,-.6,-.17],[.17,.07,.28],.022,T),legR:sdPart(leg(1),[-.17,-.6,-.17],[.17,.07,.28],.022,T),
-    torso:sdPart(tor,[-.45,-.45,-.36],[.45,.68,.4],.026,T,{ao:.6}),armL:sdPart(arm(-1),[-.15,-.46,-.14],[.15,.16,.17],.022,T),armR:sdPart(arm(1),[-.15,-.46,-.14],[.15,.16,.17],.022,T),
+    torso:sdPart(tor,[-.45,-.45,-.36],[.45,.68,.4],.026,T,{ao:.6}),armL:sdPart(arm(-1),[-.14,-.28,-.13],[.14,.15,.14],.022,T),armR:sdPart(arm(1),[-.14,-.28,-.13],[.14,.15,.14],.022,T),foreL:sdPart(fore(-1),[-.12,-.33,-.12],[.12,.06,.15],.018,T),foreR:sdPart(fore(1),[-.12,-.33,-.12],[.12,.06,.15],.018,T),
     head:sdPart(hd,[-.58,-.15,-.58],[.58,.9,.58],.024,T,{ao:.3}),brow:build([S(H.must||H.hair,0,0,0,.075,.025,.02,false)],0)};
   G.eyeL=sdHit(hp,-.16,.31);G.eyeR=sdHit(hp,.16,.31);G.mouth=sdHit(hp,0,.1);G.browL=sdHit(hp,-.17,.44);G.browR=sdHit(hp,.17,.44);
   if(H.glasses){G.eyeL.p.z+=.02;G.eyeR.p.z+=.02}
@@ -37,7 +38,7 @@ function humGeo(k){if(HUMG[k])return HUMG[k];const H=HUMS[k],T=.017,sk=H.skin,sd
 function makeHuman(k){const G=humGeo(k),M=CHAR,root=new THREE.Group(),hips=new THREE.Group(),torso=new THREE.Group(),head=new THREE.Group();root.add(hips);hips.position.y=.6;hips.add(torso);
   const pv=(par,x,y,z)=>{const g=new THREE.Group();g.position.set(x,y,z);par.add(g);return g};
   const legL=pv(hips,-.14,0,0),legR=pv(hips,.14,0,0);legL.add(partMesh(G.legL,M));legR.add(partMesh(G.legR,M));torso.add(partMesh(G.torso,M));
-  const armL=pv(torso,-.33,.42,0),armR=pv(torso,.33,.42,0);armL.add(partMesh(G.armL,M));armR.add(partMesh(G.armR,M));
+  const armL=pv(torso,-.33,.42,0),armR=pv(torso,.33,.42,0);armL.add(partMesh(G.armL,M));armR.add(partMesh(G.armR,M));const elL=pv(armL,0,-.17,.01),elR=pv(armR,0,-.17,.01);elL.add(partMesh(G.foreL,M));elR.add(partMesh(G.foreR,M));
   torso.add(head);head.position.set(0,.58,0);head.add(partMesh(G.head,M));
   const eT=faceAtlas(G.H.eye),eL=decalMat(eT,false),eR=decalMat(eT,true),mo=decalMat(mouthTex,false);
   const eyeL=new THREE.Mesh(patchGeo(.18,.22,.45),eL),eyeR=new THREE.Mesh(patchGeo(.18,.22,.45),eR),mouth=new THREE.Mesh(patchGeo(.11,.065,.42),mo);onFace(eyeL,G.eyeL);onFace(eyeR,G.eyeR);onFace(mouth,G.mouth,.006);head.add(eyeL,eyeR,mouth);
@@ -46,7 +47,8 @@ function makeHuman(k){const G=humGeo(k),M=CHAR,root=new THREE.Group(),hips=new T
   const browL=new THREE.Group(),browR=new THREE.Group();browL.add(new THREE.Mesh(G.brow.f,M));browR.add(new THREE.Mesh(G.brow.f,M));onFace(browL,G.browL,.012);onFace(browR,G.browR,.012);head.add(browL,browR);
   const bag=new THREE.Group(),book=new THREE.Group();torso.add(bag);
   root.scale.setScalar(1.12);
-  const r={v2:1,root,body:hips,hips,torso,head,legL,legR,armL,armR,bag,bit:null,eyeL,eyeR,mouth,browL,browR,book,eL,eR,mo,bq:{L:browL.quaternion.clone(),R:browR.quaternion.clone()},bp:{L:browL.position.clone(),R:browR.position.clone()},hL:armL,hR:armR,fL:legL,fR:legR,
+  const rest=[[elL,elL.position.clone()],[elR,elR.position.clone()],[armL,armL.position.clone()],[armR,armR.position.clone()],[legL,legL.position.clone()],[legR,legR.position.clone()],[head,head.position.clone()]];
+  const r={v2:1,rest,elL,elR,root,body:hips,hips,torso,head,legL,legR,armL,armR,bag,bit:null,eyeL,eyeR,mouth,browL,browR,book,eL,eR,mo,bq:{L:browL.quaternion.clone(),R:browR.quaternion.clone()},bp:{L:browL.position.clone(),R:browR.position.clone()},hL:armL,hR:armR,fL:legL,fR:legR,
     st:{t:-1,f:0,px:0,pz:0,sp:0,ph:0,lean:0,roll:0,bag:{x:0,v:0},bagR:{x:0,v:0},hair:{x:0,v:0},hairZ:{x:0,v:0},blink:1+Math.random()*2,blT:0,hurt:0,ult:0,dd:0,hp:-1,lastVy:0,init:0}};
   gfxCast(root);return r}
 /* the serum: spray + sparkle transformation */
