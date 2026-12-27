@@ -67,7 +67,8 @@ Object.assign(ZDEF,{
 ZDEF.boss.cols.push(0xf5f9ff);ZDEF.boss.mk=(c,i)=>BOSSMK[i||0]();
 Object.assign(ZDEF,{kardan:{s:1.05,hp:4,sp:1.4,pts:30,xp:3,cols:[0xf5f9ff],mk:()=>zKardan(),cap:12},buz:{s:.95,hp:2,sp:3.4,pts:20,xp:2,cols:[0x42a5f5,0xab47bc],mk:c=>zBuz(c),cap:14}});
 /* enemy projectiles & ground warnings */
-let EP=[],TL=[],epPools={},teleC,teleL;
+let EP=[],TL=[],epPools={},teleC,teleL,ICE=[];
+function iceTick(dt){let on=false;for(let i=ICE.length-1;i>=0;i--){const c=ICE[i];c.t-=dt;if(c.t<=0){ICE.splice(i,1);continue}if(Math.hypot(P.x-c.x,P.z-c.z)<c.r)on=true}return on}
 function buildEnemyFx(){const mk=(parts,cap,t0)=>{const g=build(parts,t0===undefined?.03:t0);return new Pool(g.f,g.l,cap,TOONI,{sk:'se'})};
   epPools.snow=mk([S(0xffffff,0,0,0,.32,.32,.32,true,0,0,0,'ico')],30,.04);epPools.chalk=mk([B(0xffffff,0,0,0,.12,.12,.5)],40);epPools.terlik=mk([S(0xff7eb6,0,0,0,.2,.06,.42),B(0xffffff,0,.05,.1,.3,.04,.08,false)],40);
   epPools.melon=mk([S(0x2e7d32,0,0,0,.55,.5,.55),B(0xaed581,0,0,.0,.06,1.02,1.12,false),B(0xaed581,0,0,0,1.12,1.02,.06,false)],16,.04);epPools.paper=mk([B(0xffffff,0,0,0,.8,.04,1.05),B(0x90caf9,0,.03,0,.6,.01,.04,false),B(0xe53935,.2,.03,-.3,.2,.01,.2,false)],30);
@@ -76,7 +77,7 @@ function buildEnemyFx(){const mk=(parts,cap,t0)=>{const g=build(parts,t0===undef
 function tele(kind,x,z,r,t,yaw,len){const o={kind,x,z,r,t,max:t,yaw:yaw||0,len:len||0,mat:new THREE.Matrix4()};(kind==='c'?teleC:teleL).add(o);TL.push(o);return o}
 function shoot(type,x,y,z,vx,vy,vz,o){o=o||{};const p={type,x,y,z,vx,vy,vz,g:o.g||0,life:o.life||3,r:o.r||.55,ar:o.ar||0,mk:o.mk||null,rot:0,mat:new THREE.Matrix4()};if(!epPools[type].add(p))return null;EP.push(p);return p}
 function lob(type,x,z,tx,tz,T,ar){const g=18,vy=g*T/2+(.2-1.6)/T;const m=tele('c',tx,tz,ar,T);shoot(type,x,1.6,z,(tx-x)/T,vy,(tz-z)/T,{g,life:T+.5,ar,mk:m})}
-function clearEnemyFx(){for(const p of EP)epPools[p.type].remove(p);EP=[];for(const o of TL)(o.kind==='c'?teleC:teleL).remove(o);TL=[]}
+function clearEnemyFx(){ICE.length=0;for(const p of EP)epPools[p.type].remove(p);EP=[];for(const o of TL)(o.kind==='c'?teleC:teleL).remove(o);TL=[]}
 function epUpdate(dt){
   for(let i=EP.length-1;i>=0;i--){const p=EP[i];p.life-=dt;p.vy-=p.g*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;p.rot+=dt*(p.type==='terlik'?14:p.type==='paper'?3:6);let dead=p.life<=0;
     if(p.ar){if(p.y<=.3){dead=true;ringFx(p.x,p.z,p.type==='melon'?0xff5252:0xffffff,p.ar*.9);puff(p.x,.4,p.z,p.type==='melon'?0xe53935:0xffffff,14,6);if(p.type==='melon'){puff(p.x,.4,p.z,0x2e7d32,6,5);crunch(500,.3)}if(p.type==='snow')puff(p.x,.4,p.z,0xffffff,10,5);
@@ -114,7 +115,8 @@ function zBehave(q,dt,ax,az,d,G){q.bt=(q.bt||0)-dt;const ty=q.type;let m=1,px=-a
   return [ax,az,m]}
 function bossSmash(q){for(let i=COL.length-1;i>=0;i--){const c=COL[i];if(!c.soft)continue;const d=Math.hypot(c.x-q.x,c.z-q.z);if(d<c.r+q.r*1.05){if(c.tree)toppleTree(c,q.x,q.z);else if(time-(c.hitT||-9)>.6){c.hitT=time;puff(c.x,1,c.z,0xbcaaa4,8,4);crunch(260,.12)}}}
   for(const b of BR.slice())if(!b.dead&&b.pop>=1&&Math.hypot(b.x-q.x,b.z-q.z)<b.r+q.r)hitBreakable(b,99,b.x-q.x,b.z-q.z)}
-function bossAI(q,dt,d){bossSmash(q);const k=q.bk||1,hpf=q.hp/q.max,rage=hpf<.5?1.45:1;q.at=(q.at===undefined?2.5:q.at)-dt*rage;
+function bossRage(q){q.enr=1;q.flash=.6;ringFx(q.x,q.z,0xff3d3d,7);shake=.8;sfx('roar');flashEl('flash',.25);showDmg(q.x,4.4,q.z,t('bRage'+(q.bk||1)),'cr');for(let i=0;i<3;i++)puff(q.x,2.2,q.z,0x1f2447,10,5)}
+function bossAI(q,dt,d){bossSmash(q);const k=q.bk||1,hpf=q.hp/q.max,rage=hpf<.5?1.45:1;if(hpf<.5&&!q.enr&&q.rise>=1)bossRage(q);if(q.enr&&Math.random()<dt*3)puff(q.x+(Math.random()-.5)*1.4,2.6*q.s*.6,q.z+(Math.random()-.5)*1.4,0x1f2447,1,1.2);q.at=(q.at===undefined?2.5:q.at)-dt*rage;
   if(q.cast>0){q.cast-=dt;if(q.cast<=0)bossFire(q);return q.dash?0:0}
   if(q.dash>0){q.dash-=dt;q.x+=q.dx*24*dt;q.z+=q.dz*24*dt;if(Math.hypot(P.x-q.x,P.z-q.z)<1.6)hurt();
     if(COL.some(c=>!c.soft&&Math.hypot(c.x-q.x-q.dx*1.6,c.z-q.z-q.dz*1.6)<c.r+.8)||Math.abs(q.x)>A-1||Math.abs(q.z)>A-1){q.dash=0;q.stun=1.8;shake=.5;crunch(300,.4);showDmg(q.x,3.5,q.z,t('zDizzy'),'cr')}return 0}
@@ -125,15 +127,22 @@ function bossAI(q,dt,d){bossSmash(q);const k=q.bk||1,hpf=q.hp/q.max,rage=hpf<.5?
     else if(abil==='fan'){q.cast=.4;q.flash=.2}
     else if(abil==='papers'){q.cast=.3}
     else if(abil==='call'){q.cast=.3}
-    else if(abil==='whistle'){q.cast=.25;sfx('bell')}}
+    else if(abil==='whistle'){q.cast=.25;sfx('bell')}
+    else if(abil==='shout'){q.cast=.9;q.tm=tele('c',q.x,q.z,6.2,.9);q.flash=.3}
+    else if(abil==='tomato'||abil==='blizzard'||abil==='clone'||abil==='ice'){q.cast=.45;q.flash=.2}}
   return 1}
-function bossPick(q,k,d){q.n=(q.n||0)+1;const n=q.n;
+function bossPick(q,k,d){if(q.ab==='charge2'){q.ab='';return 'charge'}q.n=(q.n||0)+1;const n=q.n;if(q.enr){if(k===1&&n%4===2)return 'charge';if(k===2&&n%4===2){q.at2=1;return 'charge'}if(k===3&&n%3===1)return 'tomato';if(k===4&&n%3===1)return 'shout';if(k===5&&n%5===2)return 'clone';if(k===6&&n%4===1)return n%8===1?'blizzard':'ice'}else if(k===4&&n%5===4)return 'shout';
   if(k===1)return n%3===0?'whistle':'slam';if(k===2)return n%3===0?'call':'charge';if(k===3)return n%4===0?'call':'melon';
   if(k===4)return n%3===0?'call':'fan';if(k===6)return ['snowball','slam','snowball','call'][n%4];return ['papers','fan','slam','papers','charge','call'][n%6]}
-function bossCd(k,a){return {slam:3.6,charge:3.8,melon:3,fan:2.4,papers:3.4,call:4,whistle:4,snowball:2.8}[a]*(k===5?.85:1)}
+function bossCd(k,a){return {shout:3.2,tomato:3.4,clone:4.5,ice:3.2,blizzard:5,slam:3.6,charge:3.8,melon:3,fan:2.4,papers:3.4,call:4,whistle:4,snowball:2.8}[a]*(k===5?.85:1)}
 function bossFire(q){const a=q.ab,k=q.bk||1;
   if(a==='slam'){ringFx(q.x,q.z,0xff5252,k===5?6.5:5.2);shake=.6;crunch(260,.5);sfx('roar');if(Math.hypot(P.x-q.x,P.z-q.z)<(k===5?6.5:5.2))hurt();for(const b of BR.slice())if(Math.hypot(b.x-q.x,b.z-q.z)<5)hitBreakable(b,99,b.x-q.x,b.z-q.z)}
-  else if(a==='charge'){q.dash=.95;sfx('boss');if(k===2)showDmg(q.x,3.6,q.z,t('zHonk'),'cr')}
+  else if(a==='charge'){q.dash=.95;sfx('boss');if(k===2){showDmg(q.x,3.6,q.z,t('zHonk'),'cr');if(q.at2){q.at2=0;q.ab='charge2';q.at=Math.min(q.at,1.4)}}}
+  else if(a==='shout'){ringFx(q.x,q.z,0xd96ad0,6.2);shake=.5;sfx('roar');showDmg(q.x,4.2,q.z,rnd(t('zShout').split('|')),'cr');const d=Math.hypot(P.x-q.x,P.z-q.z);if(d<6.2){hurt();const l=d||1;P.x=clampA(P.x+(P.x-q.x)/l*2.4);P.z=clampA(P.z+(P.z-q.z)/l*2.4)}}
+  else if(a==='tomato'){const n=8;for(let i=0;i<n;i++){const tx=clampA(P.x+(i?(Math.random()-.5)*11:0)),tz=clampA(P.z+(i?(Math.random()-.5)*11:0));lob('melon',q.x,q.z,tx,tz,1+Math.random()*.5,1.2)}showDmg(q.x,4,q.z,t('zTomato'),'cr')}
+  else if(a==='clone'){showDmg(q.x,4.4,q.z,t('zClone'),'cr');sfx('boss');for(let i=0;i<3;i++){const z=spawnZombie('prof',clampA(q.x+(Math.random()-.5)*6),clampA(q.z+(Math.random()-.5)*6));if(z){z.rise=1;puff(z.x,1.4,z.z,0xfbf8ef,10,4)}}}
+  else if(a==='ice'){for(let i=0;i<3;i++){const tx=clampA(P.x+(i?(Math.random()-.5)*8:0)),tz=clampA(P.z+(i?(Math.random()-.5)*8:0));ICE.push({x:tx,z:tz,r:2.4,t:7});tele('c',tx,tz,2.4,7);puff(tx,.4,tz,0xcff4ff,8,3)}showDmg(q.x,4,q.z,t('zIce'),'cr')}
+  else if(a==='blizzard'){P.chillT=6;showDmg(q.x,4.4,q.z,t('zBliz'),'cr');sfx('roar');shake=.4;const z=spawnZombie('kardan',clampA(q.x+3),clampA(q.z));if(z)z.rise=1}
   else if(a==='melon'){const n=q.hp/q.max<.5?5:3;for(let i=0;i<n;i++){const ox=i?(Math.random()-.5)*7:0,oz=i?(Math.random()-.5)*7:0;lob('melon',q.x,q.z,clampA(P.x+P.mvx*1.2+ox),clampA(P.z+P.mvz*1.2+oz),1.1+i*.12,1.9)}showDmg(q.x,4,q.z,t('zMelon'),'cr')}
   else if(a==='snowball'){const n=q.hp/q.max<.5?7:5;for(let i=0;i<n;i++){const ox=i?(Math.random()-.5)*9:0,oz=i?(Math.random()-.5)*9:0;lob('snow',q.x,q.z,clampA(P.x+ox),clampA(P.z+oz),1+i*.1,1.7)}showDmg(q.x,4,q.z,t('zSnow'),'cr')}
   else if(a==='fan'){const base=Math.atan2(P.x-q.x,P.z-q.z),n=q.hp/q.max<.5?7:5;for(let i=0;i<n;i++){const ang=base+(i-(n-1)/2)*.2;shoot(k===5?'paper':'terlik',q.x,1.6,q.z,Math.sin(ang)*13,0,Math.cos(ang)*13,{life:2,r:.65})}if(k===5)showDmg(q.x,4,q.z,t('zCopy'),'cr');else if(Math.random()<.5)showDmg(q.x,4,q.z,rnd(t('zTeyzeL').split('|')),'cr')}

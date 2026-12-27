@@ -1,13 +1,13 @@
 /* ===== Zombie v2: organic student zombie with GPU limb animation ===== */
 const ZB_PIV=[[0,.58,0],[0,1.1,.22],[-.33,1.02,.16],[.33,1.02,.16],[-.13,.56,0],[.13,.56,0],[-.24,1.06,-.1]];
-const ZV_VERT=`attribute float aBone;attribute vec4 aAnim;uniform float uWind;
+const ZV_VERT=`attribute float aBone;attribute vec4 aAnim;uniform float uWind;uniform vec3 uPiv[7];uniform vec4 uArmB;uniform float uStyle;
 vec3 zr(vec3 p,vec3 a){float c=cos(a.x),s=sin(a.x);p=vec3(p.x,c*p.y-s*p.z,s*p.y+c*p.z);c=cos(a.z);s=sin(a.z);p=vec3(c*p.x-s*p.y,s*p.x+c*p.y,p.z);c=cos(a.y);s=sin(a.y);return vec3(c*p.x+s*p.z,p.y,-s*p.x+c*p.z);}
-vec3 zPiv(float b){${ZB_PIV.map((p,i)=>(i?'else ':'')+'if(b<'+(i+.5)+')return vec3('+p.map(v=>v.toFixed(3)).join(',')+');').join('')}return vec3(0.);}
+vec3 zPiv(float b){if(b<.5)return uPiv[0];if(b<1.5)return uPiv[1];if(b<2.5)return uPiv[2];if(b<3.5)return uPiv[3];if(b<4.5)return uPiv[4];if(b<5.5)return uPiv[5];return uPiv[6];}
 vec3 zAng(float b,vec4 A){float ph=A.x,mv=A.y,at=A.z,ht=A.w;
  if(b<.5)return vec3(at*.32-ht*.35+sin(ph*2.)*.03,sin(ph)*.1*mv,sin(ph)*.12*mv+sin(ph*.5)*.04);
- if(b<1.5)return vec3(sin(ph*.5+1.)*.16-ht*.5+at*.2,sin(ph*.31)*.3,.22+sin(ph)*.14*mv+sin(ph*.7)*.06);
- if(b<2.5)return vec3(sin(ph+.6)*.3*mv+sin(ph*.9)*.08-at*.9+ht*.5,0.,-.08+sin(ph*.8)*.06);
- if(b<3.5)return vec3(sin(ph+2.2)*.16*mv-at*.5+ht*.4,0.,.06);
+ if(b<1.5)return uStyle>.5?vec3(-abs(sin(ph*.9))*.5*(.4+at)-ht*.3,0.,0.):vec3(sin(ph*.5+1.)*.16-ht*.5+at*.2,sin(ph*.31)*.3,.22*(1.-uStyle)+sin(ph)*.14*mv+sin(ph*.7)*.06);
+ if(b<2.5)return vec3(uArmB.x+sin(ph+.6)*.3*mv+sin(ph*.9)*.08-at*.9+ht*.5,0.,uArmB.z-.08+sin(ph*.8)*.06);
+ if(b<3.5)return vec3(uArmB.y+sin(ph+2.2)*.16*mv-at*.5+ht*.4,0.,uArmB.w+.06);
  if(b<4.5)return vec3(sin(ph)*.62*mv,0.,-.04);
  if(b<5.5)return vec3(-sin(ph)*.38*mv,0.,.05);
  return vec3(-sin(ph)*.25*mv+at*.3,0.,cos(ph)*.2*mv);}
@@ -15,10 +15,13 @@ vec3 zDeform(vec3 p,bool isN){vec4 A=aAnim;float b=aBone;vec3 pv=zPiv(b);vec3 q=
  if(b<3.5||b>5.5){if(b>.5){vec3 p0=zPiv(0.);q=isN?zr(q,zAng(0.,A)):zr(q-p0,zAng(0.,A))+p0;}}
  if(!isN)q.y+=abs(cos(A.x))*.07*A.y;return q;}
 `;
-function zToon(){const m=new THREE.MeshToonMaterial({vertexColors:true,gradientMap:gm});
-  return toonify(m,'zv2',{vert:ZV_VERT,vbody:'transformed=zDeform(transformed,false);',vnorm:'objectNormal=zDeform(objectNormal,true);'})}
-function zOutMat(){const m=new THREE.MeshBasicMaterial({color:0x2a1c2e,side:THREE.BackSide});
-  m.onBeforeCompile=s=>{s.uniforms.uWind=TU.uWind;s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\n'+ZV_VERT).replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed=zDeform(transformed,false);')};
+function zUni(piv,arm,style){return {uPiv:{value:(piv||ZB_PIV).map(p=>new THREE.Vector3(p[0],p[1],p[2]))},uArmB:{value:new THREE.Vector4(...(arm||[0,0,0,0]))},uStyle:{value:style||0}}}
+const ZNF={value:1};const ZNF_GL='uniform float uNF;\n';const ZNF_MAIN='{float vd=1.0/gl_FragCoord.w;float lim=uNF*4.2;if(vd<lim){float h=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));if(h>max(0.,(vd-lim*.45)/(lim*.55)))discard;}}';
+function zFadeFS(s){s.uniforms.uNF=ZNF;s.fragmentShader=ZNF_GL+s.fragmentShader.replace('void main() {','void main() {\n'+ZNF_MAIN)}
+function zToon(piv,arm,style){const m=new THREE.MeshToonMaterial({vertexColors:true,gradientMap:gm}),U=zUni(piv,arm,style);
+  toonify(m,'zv2',{vert:ZV_VERT,vbody:'transformed=zDeform(transformed,false);',vnorm:'objectNormal=zDeform(objectNormal,true);'});const ob=m.onBeforeCompile;m.onBeforeCompile=s=>{ob(s);Object.assign(s.uniforms,U);zFadeFS(s)};m.userData.U=U;return m}
+function zOutMat(U){const m=new THREE.MeshBasicMaterial({color:0x2a1c2e,side:THREE.BackSide});U=U||zUni();
+  m.onBeforeCompile=s=>{s.uniforms.uWind=TU.uWind;Object.assign(s.uniforms,U);s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\n'+ZV_VERT).replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed=zDeform(transformed,false);');zFadeFS(s)};
   m.customProgramCacheKey=()=>'zout2';return m}
 function zOgrParts(){const HD=0xff00fe,SK=0xb4d69c,SK2=0x9cbf84,BR=0x9a78b8,J=0x55657d,HR=0x3a2a33,W=0xf4efe6,D=0x231a24,PH=0xe53935;
   const legs=s=>[Cp(J,s*.13,.56,0,s*.14,.17,.02,.125,.1,{k:.02}),E(SK,s*.14,.37,.1,.06,.05,.03,{op:'paint'}),Rb(s<0?0x6d4c41:W,s*.14,.085,.06,.11,.07,.17,.06,{k:.02}),Rb(0xd7ccc8,s*.14,.03,.06,.12,.025,.18,.02,{k:.01})].concat(s>0?[Cp(W,s*.16,.14,.16,s*.23,.02,.24,.012,.012,{k:.005})]:[]);
@@ -63,3 +66,13 @@ function zAnimV2(q,a,i){const dt=gfxDt||.016;if(q._lx===undefined){q._lx=q.x;q._
   q.wph+=d<1.5?d/(.42*q.s)*Math.PI:0;if(!(q.stun>50))q.wph+=dt*1.6;
   const pd=P?Math.hypot(P.x-q.x,P.z-q.z):99,atk=!q.dead&&pd<2.2*q.s?.5+.5*Math.sin(time*7+q.ph):0;
   a[i*4]=q.wph;a[i*4+1]=q.dead?0:q.mvs;a[i*4+2]=atk;a[i*4+3]=Math.max(0,Math.min(1,q.flash*6))+(q.dead?Math.min(1,q.dt*3):0)}
+function zMerge(D){let nv=0,ni=0;for(const d of D){nv+=d.pos.length/3;ni+=d.idx.length}
+  const pos=new Float32Array(nv*3),nor=new Float32Array(nv*3),bone=new Float32Array(nv),hexA=new Uint32Array(nv),aoA=new Float32Array(nv),idx=new Uint32Array(ni);let vo=0,io=0;
+  for(const d of D){pos.set(d.pos,vo*3);nor.set(d.nor,vo*3);hexA.set(d.hexA,vo);aoA.set(d.aoA,vo);bone.fill(d.b,vo,vo+d.pos.length/3);for(let i=0;i<d.idx.length;i++)idx[io+i]=d.idx[i]+vo;vo+=d.pos.length/3;io+=d.idx.length}
+  return {pos,nor,bone,hexA,aoA,idx}}
+function zGeoFrom(Z_,map,t){const col=sdRecolor(Z_,map||{}),g=new THREE.BufferGeometry();
+  g.setAttribute('position',new THREE.BufferAttribute(Z_.pos,3));g.setAttribute('normal',new THREE.BufferAttribute(Z_.nor,3));g.setAttribute('color',new THREE.BufferAttribute(col,3));g.setAttribute('aBone',new THREE.BufferAttribute(Z_.bone,1));g.setIndex(new THREE.BufferAttribute(Z_.idx,1));g.computeBoundingSphere();
+  const q=new Float32Array(Z_.pos.length);for(let i=0;i<q.length;i++)q[i]=Z_.pos[i]+Z_.nor[i]*(t||.02);const l=new THREE.BufferGeometry();l.setAttribute('position',new THREE.BufferAttribute(q,3));l.setAttribute('normal',new THREE.BufferAttribute(Z_.nor,3));l.setAttribute('aBone',g.attributes.aBone);l.setIndex(g.index);l.computeBoundingSphere();return {f:g,l}}
+function zPoolFrom(G,cap,colorFn,piv,arm,style){const mat=zToon(piv,arm,style),om=zOutMat(mat.userData.U),pool=new Pool(G.f,null,cap,mat,{rs:true,color:colorFn});
+  pool.l=new THREE.InstancedMesh(G.l,om,cap);pool.l.frustumCulled=false;pool.l.count=0;scene.add(pool.l);
+  const A=new THREE.InstancedBufferAttribute(new Float32Array(cap*4),4);A.setUsage(THREE.DynamicDrawUsage);G.f.setAttribute('aAnim',A);G.l.setAttribute('aAnim',A);pool.aA=A;pool.anim=zAnimV2;pool.m.castShadow=!!gq().dyn;return pool}

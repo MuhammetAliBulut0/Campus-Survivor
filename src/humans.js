@@ -4,7 +4,7 @@ const HUMS={
   sofor:{skin:0xe8b98f,hair:0x2b2220,eye:0x3b2416,shirt:0x9cc4e4,pants:0x3d4452,shoe:0x1f1b24,hat:'driver',hatC:0xf4f1ea,must:0x2b2220,tie:0x283a6b,belly:.6},
   pazarci:{skin:0xd9a074,hair:0x3a2a20,eye:0x3b2416,shirt:0xc0392b,pants:0x5d4a3a,shoe:0x4e342e,hat:'kasket',hatC:0x6d5440,must:0x3a2a20,apron:0x3f9a54,belly:.8,check:1},
   nazmiye:{skin:0xf2c9a8,hair:0x8a7a70,eye:0x4a3426,shirt:0x8e3b46,pants:0x6a4a3a,shoe:0xe86a8a,hat:'scarf',hatC:0x8e5cc4,glasses:1,skirt:1,belly:.9}};
-const HUMG={};
+const HUMG={},HUMP={};
 function humGeo(k){if(HUMG[k])return HUMG[k];const H=HUMS[k],T=.017,sk=H.skin,sd=shade(H.shirt,-.12),W=0xffffff;
   const leg=s=>{const L=[Cp(H.pants,0,.02,0,0,-.37,.005,.125,.105,{k:.02}),Rb(H.shoe,0,-.49,.05,.11,.07,.17,.06,{k:.03}),Rb(shade(H.shoe,-.15),0,-.545,.05,.12,.025,.18,.02,{k:.01})];
     if(k==='nazmiye')L.splice(1,2,Rb(H.shoe,0,-.5,.06,.12,.04,.18,.03,{k:.02}),Cp(sk,0,-.4,.02,0,-.46,.04,.075,.07,{k:.03}),Rb(W,0,-.47,.11,.1,.02,.05,.01,{op:'paint'}));return L};
@@ -28,6 +28,7 @@ function humGeo(k){if(HUMG[k])return HUMG[k];const H=HUMS[k],T=.017,sk=H.skin,sd
   if(H.hat==='kasket')hd.push(E(H.hatC,0,.62,0,.44,.2,.44,{k:.03}),Rb(shade(H.hatC,-.1),0,.58,.38,.26,.025,.12,.02,{rot:[-.15,0,0],k:.02}),E(0x3a2a20,0,.79,.02,.035,.02,.035,{k:.01}));
   if(H.hat==='scarf'){hd.push(E(H.hatC,0,.42,-.06,.49,.45,.47,{clip:[0,-.2,.98,.08],k:.03}),E(H.hatC,0,.1,-.12,.4,.3,.3,{k:.1}),Cp(H.hatC,.15,.05,.3,.25,-.15,.25,.06,.04,{k:.04}));
     for(let i=0;i<30;i++){const a=i*2.39996,y=.15+((i*.618)%1)*.7,x=Math.cos(a)*.5,z=Math.sin(a)*.5-.06;if(-.2*y+.98*z>-.02)continue;hd.push(E(i%2?0xffd23c:0xffffff,x,y,z,.04,.04,.04,{op:'paint'}))}}
+  HUMP[k]={H,leg,tor,arm,fore,hd:hd.slice()};
   const hp=sdPrep(hd.map(p=>p));
   const G={k,H,legL:sdPart(leg(-1),[-.17,-.6,-.17],[.17,.07,.28],.022,T),legR:sdPart(leg(1),[-.17,-.6,-.17],[.17,.07,.28],.022,T),
     torso:sdPart(tor,[-.45,-.45,-.36],[.45,.68,.4],.026,T,{ao:.6}),armL:sdPart(arm(-1),[-.14,-.28,-.13],[.14,.15,.14],.022,T),armR:sdPart(arm(1),[-.14,-.28,-.13],[.14,.15,.14],.022,T),foreL:sdPart(fore(-1),[-.12,-.33,-.12],[.12,.06,.15],.018,T),foreR:sdPart(fore(1),[-.12,-.33,-.12],[.12,.06,.15],.018,T),

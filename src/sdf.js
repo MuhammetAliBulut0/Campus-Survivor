@@ -75,4 +75,5 @@ function sdfMeshData(P,b0,b1,h,o){o=o||{};sdPrep(P);
   return {pos:new Float32Array(pos),nor,col,idx,hexA,aoA}}
 const SDHC={};
 function sdHex(h){let c=SDHC[h];if(!c){c=SDHC[h]=[((h>>16)&255)/255,((h>>8)&255)/255,(h&255)/255]}return c}
-function sdRecolor(d,map){const col=new Float32Array(d.col.length);for(let v=0;v<d.hexA.length;v++){let hx=d.hexA[v];if(map[hx]!==undefined)hx=map[hx];const c=sdHex(hx),a=d.aoA[v];col[v*3]=c[0]*a;col[v*3+1]=c[1]*a;col[v*3+2]=c[2]*a}return col}
+function sdRecolor(d,map){const col=new Float32Array(d.hexA.length*3);for(let v=0;v<d.hexA.length;v++){let hx=d.hexA[v];if(map[hx]!==undefined)hx=map[hx];const c=sdHex(hx),a=d.aoA[v];col[v*3]=c[0]*a;col[v*3+1]=c[1]*a;col[v*3+2]=c[2]*a}return col}
+function sdBox(P,m){sdPrep(P);let a=[1e9,1e9,1e9],b=[-1e9,-1e9,-1e9];for(const p of P){if(p.op===2||p.op===3||p.op===1)continue;const r=p.br;a[0]=Math.min(a[0],p.cx-r);a[1]=Math.min(a[1],p.cy-r);a[2]=Math.min(a[2],p.cz-r);b[0]=Math.max(b[0],p.cx+r);b[1]=Math.max(b[1],p.cy+r);b[2]=Math.max(b[2],p.cz+r)}m=m||.04;return [[a[0]-m,a[1]-m,a[2]-m],[b[0]+m,b[1]+m,b[2]+m]]}
